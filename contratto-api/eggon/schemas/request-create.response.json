@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "request-create.response.json",
+  "title": "Inserimento di una richiesta: risposta 201",
+  "description": "La ripetizione con la stessa Idempotency-Key entro 24 ore restituisce questa stessa risposta, con lo stesso codice 201 e l'intestazione Idempotent-Replayed: true.",
+  "allOf": [
+    {
+      "$ref": "request.json"
+    }
+  ],
+  "type": "object",
+  "required": [
+    "warnings",
+    "overlaps"
+  ],
+  "properties": {
+    "warnings": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "overlapping_approved",
+          "overlapping_pending",
+          "zero_quantity"
+        ]
+      },
+      "description": "zero_quantity è nuovo nella 0.5."
+    },
+    "overlaps": {
+      "type": "array",
+      "description": "Richieste in attesa o approvate che si sovrappongono. [Nuovo nella 0.5]",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "record_type",
+          "status",
+          "local_start_date",
+          "local_end_date",
+          "local_start_time",
+          "local_end_time"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "record_type": {
+            "enum": [
+              "vacation",
+              "time_off",
+              "sick_leave",
+              "overtime"
+            ]
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "approved"
+            ]
+          },
+          "local_start_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "local_end_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "local_start_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          },
+          "local_end_time": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+          }
+        }
+      }
+    }
+  }
+}

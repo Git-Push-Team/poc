@@ -1,0 +1,117 @@
+info:
+  name: Token del dipendente
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v3/integrations/employees/:id/tokens"
+  params:
+    - name: id
+      value: "{{employeeId}}"
+      type: path
+  auth:
+    type: bearer
+    token: "{{systemToken}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        var body = res.getBody();
+        if (body.access_token) bru.setEnvVar("employeeToken", body.access_token);
+
+docs: |-
+  Stato del contratto: Contratto 0.4, invariato.
+
+  Token temporaneo per operare su un solo dipendente. Dura 15 minuti. Senza corpo.
+  Le operazioni della cartella «Gestione presenze» usano questo token; il token del sistema lì risponde 401.
+
+  Schemi delle risposte: schemas/employee-token.response.json, schemas/error.json.
+  Esempi scritti a mano dal contratto, non registrati da chiamate vere: l'API non è ancora sviluppata.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "201 token del dipendente"
+    request:
+      url: "{{baseUrl}}/v3/integrations/employees/:id/tokens"
+      method: POST
+      params:
+        - name: id
+          value: "{{employeeId}}"
+          type: path
+    response:
+      status: 201
+      statusText: "Created"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "access_token": "<oscurato>",
+            "token_type": "Bearer",
+            "expires_in": 900,
+            "created_at": 1795000000,
+            "employee": "5b0e6a52-7c1e-4d0a-9a3f-2f6f0c1d8e47"
+          }
+  - name: "404 dipendente sconosciuto"
+    request:
+      url: "{{baseUrl}}/v3/integrations/employees/:id/tokens"
+      method: POST
+      params:
+        - name: id
+          value: "{{employeeId}}"
+          type: path
+    response:
+      status: 404
+      statusText: "Not Found"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/v3/integrations/employees/5b0e6a52-7c1e-4d0a-9a3f-2f6f0c1d8e47/tokens",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 404,
+            "message": "not_found",
+            "code": "not_found"
+          }
+  - name: "401 token del sistema scaduto"
+    request:
+      url: "{{baseUrl}}/v3/integrations/employees/:id/tokens"
+      method: POST
+      params:
+        - name: id
+          value: "{{employeeId}}"
+          type: path
+    response:
+      status: 401
+      statusText: "Unauthorized"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/v3/integrations/employees/5b0e6a52-7c1e-4d0a-9a3f-2f6f0c1d8e47/tokens",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 401,
+            "message": "unauthorized",
+            "code": "invalid_token"
+          }

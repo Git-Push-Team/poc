@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "token.error.json",
+  "title": "Token del sistema: rifiuto 401",
+  "description": "Risposta unica a ogni rifiuto: nessuna causa e nessun code. Il 429 di questa rotta segue error.json.",
+  "type": "object",
+  "required": [
+    "path",
+    "time",
+    "status",
+    "message"
+  ],
+  "properties": {
+    "path": {
+      "const": "/oauth/token"
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "const": 401
+    },
+    "message": {
+      "type": "string"
+    }
+  }
+}

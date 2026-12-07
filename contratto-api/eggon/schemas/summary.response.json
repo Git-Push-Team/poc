@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "summary.response.json",
+  "title": "Riepilogo delle richieste: risposta 200",
+  "description": "Nuovo nella 0.5. Solo nell'ambiente di test, con valori simulati che non dipendono dalle richieste. In produzione la rotta risponde 501 summary_unavailable (error.json). Un elemento per ogni tipologia chiesta. La forma della risposta può ancora cambiare.",
+  "type": "object",
+  "required": [
+    "simulated",
+    "as_of",
+    "time_zone",
+    "as_of_local_date",
+    "period",
+    "summary"
+  ],
+  "properties": {
+    "simulated": {
+      "type": "boolean",
+      "description": "true: i valori sono simulati."
+    },
+    "as_of": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "time_zone": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Fuso degli estremi del periodo e della data locale di as_of. Identificativo IANA, per esempio Europe/Rome. [Nuovo nella 0.5]"
+    },
+    "as_of_local_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "period": {
+      "type": "object",
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "format": "date",
+          "description": "Compreso."
+        },
+        "to": {
+          "type": "string",
+          "format": "date",
+          "description": "Compreso."
+        }
+      }
+    },
+    "summary": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "record_type",
+          "approved",
+          "pending",
+          "rejected"
+        ],
+        "properties": {
+          "record_type": {
+            "enum": [
+              "vacation",
+              "time_off",
+              "sick_leave",
+              "overtime"
+            ]
+          },
+          "approved": {
+            "type": "object",
+            "required": [
+              "past",
+              "ongoing",
+              "future"
+            ],
+            "properties": {
+              "past": {
+                "$ref": "#/$defs/aggregate"
+              },
+              "ongoing": {
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/aggregate"
+                  }
+                ],
+                "type": "object",
+                "required": [
+                  "elapsed",
+                  "remaining"
+                ],
+                "properties": {
+                  "elapsed": {
+                    "$ref": "#/$defs/quantities",
+                    "description": "Quota dei giorni precedenti alla data locale di as_of."
+                  },
+                  "remaining": {
+                    "$ref": "#/$defs/quantities",
+                    "description": "Quota dalla data locale di as_of in avanti."
+                  }
+                }
+              },
+              "future": {
+                "$ref": "#/$defs/aggregate"
+              }
+            }
+          },
+          "pending": {
+            "type": "object",
+            "required": [
+              "past",
+              "ongoing",
+              "future"
+            ],
+            "properties": {
+              "past": {
+                "$ref": "#/$defs/aggregate"
+              },
+              "ongoing": {
+                "$ref": "#/$defs/aggregate"
+              },
+              "future": {
+                "$ref": "#/$defs/aggregate"
+              }
+            }
+          },
+          "rejected": {
+            "type": "object",
+            "required": [
+              "requests"
+            ],
+            "properties": {
+              "requests": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "aggregate": {
+      "type": "object",
+      "required": [
+        "requests",
+        "days",
+        "full_day_hours",
+        "partial_day_hours"
+      ],
+      "properties": {
+        "requests": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Numero delle richieste che toccano il periodo. Non si somma fra periodi contigui: una richiesta a cavallo di due periodi è contata in entrambi."
+        },
+        "days": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Giorni delle richieste a giornata intera. Misura le stesse assenze di full_day_hours: non si sommano."
+        },
+        "full_day_hours": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Ore di lavoro attese nei giorni contati in days."
+        },
+        "partial_day_hours": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Ore delle richieste a ore."
+        }
+      }
+    },
+    "quantities": {
+      "type": "object",
+      "required": [
+        "days",
+        "full_day_hours",
+        "partial_day_hours"
+      ],
+      "properties": {
+        "days": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Giorni delle richieste a giornata intera. Misura le stesse assenze di full_day_hours: non si sommano."
+        },
+        "full_day_hours": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Ore di lavoro attese nei giorni contati in days."
+        },
+        "partial_day_hours": {
+          "type": "number",
+          "minimum": 0,
+          "description": "Ore delle richieste a ore."
+        }
+      }
+    }
+  }
+}

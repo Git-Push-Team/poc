@@ -1,0 +1,179 @@
+info:
+  name: Eliminazione di una richiesta
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{baseUrl}}/v3/integrations/attendance/requests/:id"
+  params:
+    - name: id
+      value: "{{requestId}}"
+      type: path
+  auth: inherit
+
+docs: |-
+  Stato del contratto: Cambiato nella 0.5: le richieste già iniziate non si eliminano.
+
+  Eliminazione logica: 200 con la richiesta eliminata. Si elimina una richiesta del dipendente non ancora iniziata, in ogni stato.
+  Una richiesta già iniziata, anche se ancora in corso, non si elimina: 403 past_request_locked. La elimina un amministratore dal Backoffice.
+  Le ferie collettive (origin: collective_leave) non si eliminano: 403 collective_leave_locked.
+  Non richiede Idempotency-Key: alla ripetizione 409 already_deleted significa che la richiesta è già eliminata.
+
+  Schemi delle risposte: schemas/request.json, schemas/error.json.
+  Esempi scritti a mano dal contratto, non registrati da chiamate vere: l'API non è ancora sviluppata.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200 richiesta eliminata"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: "{{requestId}}"
+          type: path
+    response:
+      status: 200
+      statusText: "OK"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "id": "7a9d3b1e-52c4-4f86-b0e1-9c2d4a6f8b35",
+            "record_type": "time_off",
+            "status": "pending",
+            "all_day": false,
+            "time_start": "2026-12-04T14:00:00.000Z",
+            "time_end": "2026-12-04T16:00:00.000Z",
+            "time_zone": "Europe/Rome",
+            "local_start_date": "2026-12-04",
+            "local_end_date": "2026-12-04",
+            "local_start_time": "15:00",
+            "local_end_time": "17:00",
+            "temporal_state": "future",
+            "as_of": "2026-11-24T10:35:00.000Z",
+            "notes": "Permesso per motivi personali",
+            "reject_reason": null,
+            "origin": "integration",
+            "quantity": {
+              "hours": 2,
+              "days": null
+            },
+            "created_at": "2026-11-24T10:40:00.000Z",
+            "processed_at": null
+          }
+  - name: "409 già eliminata"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: "{{requestId}}"
+          type: path
+    response:
+      status: 409
+      statusText: "Conflict"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/v3/integrations/attendance/requests/7a9d3b1e-52c4-4f86-b0e1-9c2d4a6f8b35",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 409,
+            "message": "conflict",
+            "code": "already_deleted"
+          }
+  - name: "403 richiesta già iniziata"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: "{{requestId}}"
+          type: path
+    response:
+      status: 403
+      statusText: "Forbidden"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/v3/integrations/attendance/requests/c1f0a6d2-8b47-4e0c-9d5a-3e7b12f4a680",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 403,
+            "message": "forbidden",
+            "code": "past_request_locked"
+          }
+  - name: "403 ferie collettive"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: "{{requestId}}"
+          type: path
+    response:
+      status: 403
+      statusText: "Forbidden"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/v3/integrations/attendance/requests/c1f0a6d2-8b47-4e0c-9d5a-3e7b12f4a680",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 403,
+            "message": "forbidden",
+            "code": "collective_leave_locked"
+          }
+  - name: "404 richiesta di un altro dipendente"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests/:id"
+      method: DELETE
+      params:
+        - name: id
+          value: "{{requestId}}"
+          type: path
+    response:
+      status: 404
+      statusText: "Not Found"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/v3/integrations/attendance/requests/c1f0a6d2-8b47-4e0c-9d5a-3e7b12f4a680",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 404,
+            "message": "not_found",
+            "code": "not_found"
+          }

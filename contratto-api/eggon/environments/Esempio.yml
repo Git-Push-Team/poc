@@ -1,0 +1,16 @@
+name: Esempio
+variables:
+  - name: baseUrl
+    value: https://backend-dev.nexum.team
+  - name: clientId
+    value: ""
+  - name: clientSecret
+    secret: true
+  - name: systemToken
+    secret: true
+  - name: employeeToken
+    secret: true
+  - name: employeeId
+    value: ""
+  - name: requestId
+    value: ""

@@ -1,0 +1,598 @@
+info:
+  name: Inserimento di una richiesta
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/v3/integrations/attendance/requests"
+  headers:
+    - name: Idempotency-Key
+      value: "{{idempotencyKey}}"
+  body:
+    type: json
+    data: |-
+      {
+        "record_type": "vacation",
+        "all_day": true,
+        "time_start": "2026-12-10",
+        "time_end": "2026-12-12",
+        "notes": "Richiesta ferie personali"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: before-request
+      code: |-
+        if (!bru.getVar("idempotencyKey")) bru.setVar("idempotencyKey", require("uuid").v4());
+    - type: after-response
+      code: |-
+        var body = res.getBody();
+        if (body.id) bru.setEnvVar("requestId", body.id);
+
+docs: |-
+  Stato del contratto: Cambiato nella 0.5: ripetizione con la risposta originale e chiave valida 24 ore; preview_digest, overlaps, zero_quantity e campi temporali nuovi.
+
+  Idempotency-Key obbligatoria: un UUID generato una volta per ogni operazione confermata dal dipendente, conservato e riusato in ogni tentativo.
+  Lo script genera la chiave solo se la variabile idempotencyKey è vuota: per provare una ripetizione si rilancia la richiesta, per un inserimento nuovo si svuota la variabile.
+  201 al primo inserimento. La ripetizione con la stessa chiave e lo stesso corpo entro 24 ore restituisce la risposta della prima chiamata: stesso codice 201, stesso corpo, più Idempotent-Replayed: true. Non rilegge lo stato: per lo stato attuale si usa il dettaglio.
+  Dopo 24 ore la chiave scade: la stessa chiave vale come chiamata nuova (il doppione esatto resta rifiutato).
+  Con l'approvazione automatica la richiesta nasce approved già nella 201.
+  Doppione esatto: 409 duplicate_request. Sovrapposizione parziale: la richiesta si crea, con warnings e overlaps.
+
+  Schema del corpo: schemas/request-create.request.json. Schemi delle risposte: schemas/request-create.response.json, schemas/error.json.
+  Esempi scritti a mano dal contratto, non registrati da chiamate vere: l'API non è ancora sviluppata.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "201 ferie a giornata intera"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests"
+      method: POST
+      headers:
+        - name: Idempotency-Key
+          value: "0f6c2c0e-3c3b-4a53-9d0d-7f1f6f0f2b11"
+      body:
+        type: json
+        data: |-
+          {
+            "record_type": "vacation",
+            "all_day": true,
+            "time_start": "2026-12-10",
+            "time_end": "2026-12-12",
+            "notes": "Richiesta ferie personali"
+          }
+    response:
+      status: 201
+      statusText: "Created"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "id": "c1f0a6d2-8b47-4e0c-9d5a-3e7b12f4a680",
+            "record_type": "vacation",
+            "status": "pending",
+            "all_day": true,
+            "time_start": "2026-12-09T23:00:00.000Z",
+            "time_end": "2026-12-12T22:59:59.999Z",
+            "time_zone": "Europe/Rome",
+            "local_start_date": "2026-12-10",
+            "local_end_date": "2026-12-12",
+            "local_start_time": null,
+            "local_end_time": null,
+            "temporal_state": "future",
+            "as_of": "2026-11-24T10:35:00.000Z",
+            "notes": "Richiesta ferie personali",
+            "reject_reason": null,
+            "origin": "integration",
+            "quantity": {
+              "hours": 24,
+              "days": 3
+            },
+            "created_at": "2026-11-24T10:35:00.000Z",
+            "processed_at": null,
+            "warnings": [],
+            "overlaps": []
+          }
+  - name: "201 permesso a ore con sovrapposizione"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests"
+      method: POST
+      headers:
+        - name: Idempotency-Key
+          value: "4b1d9a77-6f2e-4c58-8a13-5d0e2c7b9f46"
+      body:
+        type: json
+        data: |-
+          {
+            "record_type": "time_off",
+            "all_day": false,
+            "time_start": "2026-12-04T16:00:00+01:00",
+            "time_end": "2026-12-04T18:00:00+01:00",
+            "notes": null
+          }
+    response:
+      status: 201
+      statusText: "Created"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "id": "5e2b7c90-1d34-4a6f-8c21-0b9e3f7a4d12",
+            "record_type": "time_off",
+            "status": "pending",
+            "all_day": false,
+            "time_start": "2026-12-04T15:00:00.000Z",
+            "time_end": "2026-12-04T17:00:00.000Z",
+            "time_zone": "Europe/Rome",
+            "local_start_date": "2026-12-04",
+            "local_end_date": "2026-12-04",
+            "local_start_time": "16:00",
+            "local_end_time": "18:00",
+            "temporal_state": "future",
+            "as_of": "2026-11-24T10:35:00.000Z",
+            "notes": null,
+            "reject_reason": null,
+            "origin": "integration",
+            "quantity": {
+              "hours": 2,
+              "days": null
+            },
+            "created_at": "2026-11-24T10:40:00.000Z",
+            "processed_at": null,
+            "warnings": [
+              "overlapping_pending"
+            ],
+            "overlaps": [
+              {
+                "id": "7a9d3b1e-52c4-4f86-b0e1-9c2d4a6f8b35",
+                "record_type": "time_off",
+                "status": "pending",
+                "local_start_date": "2026-12-04",
+                "local_end_date": "2026-12-04",
+                "local_start_time": "15:00",
+                "local_end_time": "17:00"
+              }
+            ]
+          }
+  - name: "201 approvazione automatica"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests"
+      method: POST
+      headers:
+        - name: Idempotency-Key
+          value: "8c0b5d1e-2f3a-4b6c-9d7e-0a1b2c3d4e5f"
+      body:
+        type: json
+        data: |-
+          {
+            "record_type": "vacation",
+            "all_day": true,
+            "time_start": "2026-12-10",
+            "time_end": "2026-12-12",
+            "notes": "Richiesta ferie personali"
+          }
+    response:
+      status: 201
+      statusText: "Created"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "id": "c1f0a6d2-8b47-4e0c-9d5a-3e7b12f4a680",
+            "record_type": "vacation",
+            "status": "approved",
+            "all_day": true,
+            "time_start": "2026-12-09T23:00:00.000Z",
+            "time_end": "2026-12-12T22:59:59.999Z",
+            "time_zone": "Europe/Rome",
+            "local_start_date": "2026-12-10",
+            "local_end_date": "2026-12-12",
+            "local_start_time": null,
+            "local_end_time": null,
+            "temporal_state": "future",
+            "as_of": "2026-11-24T10:35:00.000Z",
+            "notes": "Richiesta ferie personali",
+            "reject_reason": null,
+            "origin": "integration",
+            "quantity": {
+              "hours": 24,
+              "days": 3
+            },
+            "created_at": "2026-11-24T10:35:00.000Z",
+            "processed_at": "2026-11-24T10:35:00.000Z",
+            "warnings": [],
+            "overlaps": []
+          }
+  - name: "201 ripetizione con la stessa chiave"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests"
+      method: POST
+      headers:
+        - name: Idempotency-Key
+          value: "0f6c2c0e-3c3b-4a53-9d0d-7f1f6f0f2b11"
+      body:
+        type: json
+        data: |-
+          {
+            "record_type": "vacation",
+            "all_day": true,
+            "time_start": "2026-12-10",
+            "time_end": "2026-12-12",
+            "notes": "Richiesta ferie personali"
+          }
+    response:
+      status: 201
+      statusText: "Created"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+        - name: Idempotent-Replayed
+          value: "true"
+      body:
+        type: json
+        data: |-
+          {
+            "id": "c1f0a6d2-8b47-4e0c-9d5a-3e7b12f4a680",
+            "record_type": "vacation",
+            "status": "pending",
+            "all_day": true,
+            "time_start": "2026-12-09T23:00:00.000Z",
+            "time_end": "2026-12-12T22:59:59.999Z",
+            "time_zone": "Europe/Rome",
+            "local_start_date": "2026-12-10",
+            "local_end_date": "2026-12-12",
+            "local_start_time": null,
+            "local_end_time": null,
+            "temporal_state": "future",
+            "as_of": "2026-11-24T10:35:00.000Z",
+            "notes": "Richiesta ferie personali",
+            "reject_reason": null,
+            "origin": "integration",
+            "quantity": {
+              "hours": 24,
+              "days": 3
+            },
+            "created_at": "2026-11-24T10:35:00.000Z",
+            "processed_at": null,
+            "warnings": [],
+            "overlaps": []
+          }
+  - name: "400 chiave di idempotenza assente"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "record_type": "vacation",
+            "all_day": true,
+            "time_start": "2026-12-10",
+            "time_end": "2026-12-12",
+            "notes": "Richiesta ferie personali"
+          }
+    response:
+      status: 400
+      statusText: "Bad Request"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/v3/integrations/attendance/requests",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 400,
+            "message": "bad_request",
+            "code": "idempotency_key_required"
+          }
+  - name: "400 chiave che non è un UUID"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests"
+      method: POST
+      headers:
+        - name: Idempotency-Key
+          value: "ferie-rossi-dicembre"
+      body:
+        type: json
+        data: |-
+          {
+            "record_type": "vacation",
+            "all_day": true,
+            "time_start": "2026-12-10",
+            "time_end": "2026-12-12",
+            "notes": "Richiesta ferie personali"
+          }
+    response:
+      status: 400
+      statusText: "Bad Request"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/v3/integrations/attendance/requests",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 400,
+            "message": "bad_request",
+            "code": "idempotency_key_invalid"
+          }
+  - name: "409 inserimento con la stessa chiave ancora in corso"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests"
+      method: POST
+      headers:
+        - name: Idempotency-Key
+          value: "0f6c2c0e-3c3b-4a53-9d0d-7f1f6f0f2b11"
+      body:
+        type: json
+        data: |-
+          {
+            "record_type": "vacation",
+            "all_day": true,
+            "time_start": "2026-12-10",
+            "time_end": "2026-12-12",
+            "notes": "Richiesta ferie personali"
+          }
+    response:
+      status: 409
+      statusText: "Conflict"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+        - name: Retry-After
+          value: "1"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/v3/integrations/attendance/requests",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 409,
+            "message": "conflict",
+            "code": "idempotency_request_in_progress"
+          }
+  - name: "409 doppione esatto con un'altra chiave"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests"
+      method: POST
+      headers:
+        - name: Idempotency-Key
+          value: "d2a4c6e8-1b3d-4f5a-8c7e-9a0b1c2d3e4f"
+      body:
+        type: json
+        data: |-
+          {
+            "record_type": "vacation",
+            "all_day": true,
+            "time_start": "2026-12-10",
+            "time_end": "2026-12-12",
+            "notes": "Richiesta ferie personali"
+          }
+    response:
+      status: 409
+      statusText: "Conflict"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/v3/integrations/attendance/requests",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 409,
+            "message": "conflict",
+            "code": "duplicate_request",
+            "existing_request_id": "c1f0a6d2-8b47-4e0c-9d5a-3e7b12f4a680"
+          }
+  - name: "409 anteprima non più valida"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests"
+      method: POST
+      headers:
+        - name: Idempotency-Key
+          value: "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d"
+      body:
+        type: json
+        data: |-
+          {
+            "record_type": "vacation",
+            "all_day": true,
+            "time_start": "2026-12-10",
+            "time_end": "2026-12-12",
+            "notes": "Richiesta ferie personali",
+            "preview_digest": "9f2c41d07a6be3158c0d4f7a2b6e91c35d8a0f47e1b2c3d4a5f60718293a4b5c"
+          }
+    response:
+      status: 409
+      statusText: "Conflict"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/v3/integrations/attendance/requests",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 409,
+            "message": "conflict",
+            "code": "preview_mismatch"
+          }
+  - name: "422 stessa chiave con dati diversi"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests"
+      method: POST
+      headers:
+        - name: Idempotency-Key
+          value: "0f6c2c0e-3c3b-4a53-9d0d-7f1f6f0f2b11"
+      body:
+        type: json
+        data: |-
+          {
+            "record_type": "vacation",
+            "all_day": true,
+            "time_start": "2026-12-10",
+            "time_end": "2026-12-13",
+            "notes": "Richiesta ferie personali"
+          }
+    response:
+      status: 422
+      statusText: "Unprocessable Content"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/v3/integrations/attendance/requests",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 422,
+            "message": "unprocessable_content",
+            "code": "idempotency_key_reused"
+          }
+  - name: "422 fine precedente all'inizio"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests"
+      method: POST
+      headers:
+        - name: Idempotency-Key
+          value: "b7e9d1f3-5a2c-4e6b-9d8f-1c3e5a7b9d0f"
+      body:
+        type: json
+        data: |-
+          {
+            "record_type": "vacation",
+            "all_day": true,
+            "time_start": "2026-12-10",
+            "time_end": "2026-12-09",
+            "notes": "Richiesta ferie personali"
+          }
+    response:
+      status: 422
+      statusText: "Unprocessable Content"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/v3/integrations/attendance/requests",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 422,
+            "message": "unprocessable_content",
+            "code": "validation_failed",
+            "errors": {
+              "time_end": [
+                "must be after time_start"
+              ]
+            }
+          }
+  - name: "400 corpo JSON non leggibile"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests"
+      method: POST
+      headers:
+        - name: Idempotency-Key
+          value: "c9d1e3f5-7b4a-4c6d-8e0f-2a4c6e8b0d1f"
+      body:
+        type: json
+        data: |-
+          { "record_type": "vacation", 
+    response:
+      status: 400
+      statusText: "Bad Request"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/v3/integrations/attendance/requests",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 400,
+            "message": "bad_request",
+            "code": "invalid_json"
+          }
+  - name: "500 errore interno"
+    request:
+      url: "{{baseUrl}}/v3/integrations/attendance/requests"
+      method: POST
+      headers:
+        - name: Idempotency-Key
+          value: "0f6c2c0e-3c3b-4a53-9d0d-7f1f6f0f2b11"
+      body:
+        type: json
+        data: |-
+          {
+            "record_type": "vacation",
+            "all_day": true,
+            "time_start": "2026-12-10",
+            "time_end": "2026-12-12",
+            "notes": "Richiesta ferie personali"
+          }
+    response:
+      status: 500
+      statusText: "Internal Server Error"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/v3/integrations/attendance/requests",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 500,
+            "message": "internal_server_error",
+            "code": "internal_error"
+          }
