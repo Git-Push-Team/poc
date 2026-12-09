@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "request-create.request.json",
+  "title": "Inserimento e anteprima di una richiesta: corpo",
+  "description": "Descrive la forma. Le regole fra campi (fine dopo l'inizio, malattia a giornata intera e con nota, straordinario mai a giornata intera) le verifica il server: 422 validation_failed.",
+  "type": "object",
+  "required": [
+    "record_type",
+    "time_start",
+    "time_end"
+  ],
+  "properties": {
+    "record_type": {
+      "enum": [
+        "vacation",
+        "time_off",
+        "sick_leave",
+        "overtime"
+      ]
+    },
+    "all_day": {
+      "type": "boolean",
+      "default": false
+    },
+    "time_start": {
+      "type": "string"
+    },
+    "time_end": {
+      "type": "string"
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500,
+      "pattern": "^[^\\u0000-\\u0009\\u000B\\u000C\\u000E-\\u001F\\u007F]*$",
+      "description": "Al più 500 caratteri, senza caratteri di controllo salvo a capo e ritorno a capo."
+    },
+    "preview_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Impronta ricevuta dall'anteprima; ignorata dall'anteprima stessa. [Nuovo nella 0.5]"
+    }
+  },
+  "if": {
+    "properties": {
+      "all_day": {
+        "const": true
+      }
+    },
+    "required": [
+      "all_day"
+    ]
+  },
+  "then": {
+    "properties": {
+      "time_start": {
+        "anyOf": [
+          {
+            "format": "date"
+          },
+          {
+            "format": "date-time"
+          }
+        ]
+      },
+      "time_end": {
+        "anyOf": [
+          {
+            "format": "date"
+          },
+          {
+            "format": "date-time"
+          }
+        ]
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "time_start": {
+        "format": "date-time",
+        "description": "Istante ISO 8601 con offset obbligatorio."
+      },
+      "time_end": {
+        "format": "date-time",
+        "description": "Istante ISO 8601 con offset obbligatorio."
+      }
+    }
+  }
+}

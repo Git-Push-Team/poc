@@ -1,0 +1,5 @@
+# Auto detect text files and perform LF normalization
+* text=auto eol=lf
+
+# Materiale di Eggon: si conserva identico, senza toccare i fine riga.
+contratto-api/eggon/** -text

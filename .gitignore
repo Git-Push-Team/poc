@@ -4,21 +4,44 @@
 !.env.esempio
 *.pem
 *.key
+*.p12
+.aws/
+# chiavi di Rails (credentials cifrate sì, chiavi no)
+config/master.key
+config/credentials/*.key
 
-# dipendenze e file generati
+# documenti di lavoro personali e materiale di Eggon non da pubblicare
+contesto/
+
+# Claude Code: impostazioni e note locali di ciascuno
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Ruby e Rails
+.bundle/
+vendor/bundle/
+.byebug_history
+.ruby-lsp/
+log/
+tmp/
+storage/*
+!storage/.keep
+public/assets/
+coverage/
+
+# dipendenze e file generati di altri linguaggi (esperimenti)
 node_modules/
 .venv/
 venv/
 __pycache__/
 *.pyc
-vendor/bundle/
-.bundle/
 dist/
 build/
-tmp/
-log/
 *.log
-coverage/
+
+# database e volumi Docker locali
+pgdata/
+.docker-data/
 
 # editor e sistema
 .vscode/*
@@ -26,3 +49,4 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+__MACOSX/

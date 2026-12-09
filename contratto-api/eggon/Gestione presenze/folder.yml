@@ -1,0 +1,13 @@
+info:
+  name: Gestione presenze
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit
+
+docs: |-
+  Operazioni sul solo dipendente del token del dipendente ({{employeeToken}}, impostato dalla richiesta «Token del dipendente»).
+  L'identità viene dal token: nessun identificativo del dipendente nel percorso, nei parametri o nel corpo.
+  Tracciamento: ogni risposta porta X-Request-Id, generato da NEXUM (un valore inviato dal client è scartato); per correlare con i propri log il client può inviare l'intestazione traceparent (W3C Trace Context).
+  Cancelli comuni a ogni rotta: 401 invalid_token; 403 api_exposure_disabled, module_disabled, module_api_disabled, module_not_granted, attendance_profile_incomplete; 429 rate_limited con Retry-After.

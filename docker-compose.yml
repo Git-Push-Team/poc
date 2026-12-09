@@ -1,0 +1,35 @@
+name: poc-concierge
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      # Solo per lo sviluppo: il database non è raggiungibile da fuori.
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - dati-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      retries: 30
+
+  concierge:
+    build: ./concierge
+    # Ricostruisce a ogni avvio: dopo un git pull non resta un'immagine vecchia.
+    pull_policy: build
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_HOST: postgres
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      # Tutta la repository: i test leggono anche contratto-api/.
+      - .:/poc
+
+volumes:
+  dati-postgres:

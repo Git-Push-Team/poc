@@ -1,0 +1,132 @@
+info:
+  name: Token del sistema
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/oauth/token"
+  body:
+    type: json
+    data: |-
+      {
+        "grant_type": "client_credentials",
+        "client_id": "{{clientId}}",
+        "client_secret": "{{clientSecret}}"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        var body = res.getBody();
+        if (body.access_token) bru.setEnvVar("systemToken", body.access_token);
+
+docs: |-
+  Stato del contratto: Contratto 0.4, invariato.
+
+  Token del sistema con il grant client_credentials. Dura 60 minuti (expires_in). Nessun refresh token.
+  Ogni rifiuto risponde 401 senza code e senza causa; la causa è nel registro del Backoffice.
+
+  Schema del corpo: schemas/token.request.json. Schemi delle risposte: schemas/token.response.json, schemas/token.error.json, schemas/error.json.
+  Esempi scritti a mano dal contratto, non registrati da chiamate vere: l'API non è ancora sviluppata.
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+examples:
+  - name: "200 token del sistema"
+    request:
+      url: "{{baseUrl}}/oauth/token"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "grant_type": "client_credentials",
+            "client_id": "{{clientId}}",
+            "client_secret": "{{clientSecret}}"
+          }
+    response:
+      status: 200
+      statusText: "OK"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "access_token": "<oscurato>",
+            "token_type": "Bearer",
+            "expires_in": 3600,
+            "scope": "integration",
+            "created_at": 1795000000
+          }
+  - name: "401 credenziale rifiutata"
+    request:
+      url: "{{baseUrl}}/oauth/token"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "grant_type": "client_credentials",
+            "client_id": "{{clientId}}",
+            "client_secret": "{{clientSecret}}"
+          }
+    response:
+      status: 401
+      statusText: "Unauthorized"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/oauth/token",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 401,
+            "message": "Unauthorized"
+          }
+  - name: "429 limite di frequenza"
+    request:
+      url: "{{baseUrl}}/oauth/token"
+      method: POST
+      body:
+        type: json
+        data: |-
+          {
+            "grant_type": "client_credentials",
+            "client_id": "{{clientId}}",
+            "client_secret": "{{clientSecret}}"
+          }
+    response:
+      status: 429
+      statusText: "Too Many Requests"
+      headers:
+        - name: content-type
+          value: "application/json; charset=utf-8"
+        - name: x-request-id
+          value: "2f1c7b0e-8a4d-4c39-b5e6-0d9a1f3c7e52"
+        - name: Retry-After
+          value: "60"
+      body:
+        type: json
+        data: |-
+          {
+            "path": "/oauth/token",
+            "time": "2026-11-24T11:40:00+01:00",
+            "status": 429,
+            "message": "too_many_requests",
+            "code": "rate_limited"
+          }

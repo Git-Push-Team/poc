@@ -1,0 +1,51 @@
+# I titoli dei campi "Ruolo" e "Stima in ore" li legge il workflow comune: non cambiarli.
+name: Esperimento
+description: Uno spike breve su una tecnologia, al massimo 4 ore.
+title: "[SPIKE] "
+labels: ["esperimento"]
+projects: ["Git-Push-Team/1"]
+body:
+  - type: textarea
+    id: domanda
+    attributes:
+      label: Domanda
+      description: Che cosa vogliamo scoprire, in una frase.
+    validations:
+      required: true
+  - type: textarea
+    id: criterio
+    attributes:
+      label: Criterio di successo
+      description: Quando diremo che la risposta è «sì». Si scrive prima di iniziare.
+    validations:
+      required: true
+  - type: input
+    id: cartella
+    attributes:
+      label: Cartella
+      description: Si copia esperimenti/_modello e si compila la scheda.
+      placeholder: "es. esperimenti/rubyllm-bedrock"
+  - type: dropdown
+    id: ruolo
+    attributes:
+      label: Ruolo
+      options:
+        - Responsabile
+        - Amministratore
+        - Analista
+        - Progettista
+        - Programmatore
+        - Verificatore
+    validations:
+      required: true
+  - type: input
+    id: stima
+    attributes:
+      label: Stima in ore
+      placeholder: "es. 3, al massimo 4"
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        Le ore si segnano nei commenti, mentre si lavora: `/ore 2` (nel vostro ruolo dello sprint) oppure `/ore 1,5 verificatore`.

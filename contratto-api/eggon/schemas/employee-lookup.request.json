@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "employee-lookup.request.json",
+  "title": "Ricerca del dipendente: corpo della richiesta",
+  "description": "Uno e uno solo dei tre campi. Dalla 0.5 la ricerca è una POST con corpo JSON.",
+  "type": "object",
+  "minProperties": 1,
+  "maxProperties": 1,
+  "additionalProperties": false,
+  "properties": {
+    "employee_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Matricola."
+    },
+    "fiscal_code": {
+      "type": "string",
+      "minLength": 1
+    },
+    "email": {
+      "type": "string",
+      "minLength": 3
+    }
+  }
+}

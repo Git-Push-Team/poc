@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "employee-lookup.response.json",
+  "title": "Ricerca del dipendente: risposta 200",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "surname",
+    "employee_id",
+    "time_zone"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identificativo opaco del dipendente, valido dentro l'azienda della credenziale."
+    },
+    "name": {
+      "type": "string"
+    },
+    "surname": {
+      "type": "string"
+    },
+    "employee_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Matricola; null se il dipendente non ne ha una."
+    },
+    "time_zone": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Fuso della sede in vigore per il dipendente alla data della chiamata. Identificativo IANA, per esempio Europe/Rome. [Nuovo nella 0.5]"
+    }
+  }
+}

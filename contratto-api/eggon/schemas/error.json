@@ -1,0 +1,334 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "error.json",
+  "title": "Errore delle rotte /v3/integrations",
+  "description": "Formato unico. code è il valore stabile su cui il client decide; message è un testo tecnico, non da mostrare al dipendente. Vale anche per il 429 di /oauth/token; il 401 di /oauth/token segue token.error.json. preview_mismatch, past_request_locked e summary_unavailable sono nuovi nella 0.5.",
+  "type": "object",
+  "required": [
+    "path",
+    "time",
+    "status",
+    "message",
+    "code"
+  ],
+  "properties": {
+    "path": {
+      "type": "string"
+    },
+    "time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        400,
+        401,
+        403,
+        404,
+        409,
+        422,
+        429,
+        500,
+        501
+      ]
+    },
+    "message": {
+      "type": "string"
+    },
+    "code": {
+      "enum": [
+        "invalid_json",
+        "idempotency_key_required",
+        "idempotency_key_invalid",
+        "invalid_token",
+        "api_exposure_disabled",
+        "module_disabled",
+        "module_api_disabled",
+        "module_not_granted",
+        "attendance_profile_incomplete",
+        "collective_leave_locked",
+        "past_request_locked",
+        "not_found",
+        "already_deleted",
+        "idempotency_request_in_progress",
+        "duplicate_request",
+        "preview_mismatch",
+        "validation_failed",
+        "idempotency_key_reused",
+        "lookup_param_invalid",
+        "invalid_date",
+        "range_too_wide",
+        "rate_limited",
+        "internal_error",
+        "balances_unavailable",
+        "summary_unavailable"
+      ]
+    },
+    "errors": {
+      "type": "object",
+      "description": "Solo con validation_failed: per ogni campo, i messaggi.",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "missing": {
+      "type": "array",
+      "description": "Solo con attendance_profile_incomplete.",
+      "items": {
+        "enum": [
+          "employee_contract",
+          "employee_id",
+          "fiscal_code"
+        ]
+      }
+    },
+    "existing_request_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Solo con duplicate_request."
+    },
+    "max_days": {
+      "type": "integer",
+      "description": "Solo con range_too_wide."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": 400
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "enum": [
+              "invalid_json",
+              "idempotency_key_required",
+              "idempotency_key_invalid"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": 401
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "enum": [
+              "invalid_token"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": 403
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "enum": [
+              "api_exposure_disabled",
+              "module_disabled",
+              "module_api_disabled",
+              "module_not_granted",
+              "attendance_profile_incomplete",
+              "collective_leave_locked",
+              "past_request_locked"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": 404
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "enum": [
+              "not_found"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": 409
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "enum": [
+              "already_deleted",
+              "idempotency_request_in_progress",
+              "duplicate_request",
+              "preview_mismatch"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": 422
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "enum": [
+              "validation_failed",
+              "idempotency_key_reused",
+              "lookup_param_invalid",
+              "invalid_date",
+              "range_too_wide"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": 429
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "enum": [
+              "rate_limited"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": 500
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "enum": [
+              "internal_error"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": 501
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "code": {
+            "enum": [
+              "balances_unavailable",
+              "summary_unavailable"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "code": {
+            "const": "validation_failed"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "errors"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "code": {
+            "const": "attendance_profile_incomplete"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "missing"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "code": {
+            "const": "duplicate_request"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "existing_request_id"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "code": {
+            "const": "range_too_wide"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "max_days"
+        ]
+      }
+    }
+  ]
+}

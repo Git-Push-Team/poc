@@ -1,0 +1,12 @@
+info:
+  name: Accesso
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs: |-
+  Accesso in due passi: token del sistema con la credenziale dell'azienda, poi ricerca del dipendente e token del dipendente.
+  Il token del sistema resta nel back-end del sistema di terze parti: chi lo possiede può chiedere il token di ogni dipendente dell'azienda.
+  Ordine d'uso: Token del sistema, Ricerca del dipendente, Token del dipendente. Gli script salvano i valori nell'ambiente.

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "balances.response.json",
+  "title": "Saldi di ferie e permessi: risposta 200",
+  "description": "Solo nell'ambiente di test, con valori simulati che non dipendono dalle richieste. In produzione la rotta risponde 501 balances_unavailable (error.json). reference_date e updated_at sono nuovi nella 0.5.",
+  "type": "object",
+  "required": [
+    "year",
+    "simulated",
+    "reference_date",
+    "updated_at",
+    "balances"
+  ],
+  "properties": {
+    "year": {
+      "type": "integer"
+    },
+    "simulated": {
+      "type": "boolean"
+    },
+    "reference_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Giorno a cui il saldo si riferisce. [Nuovo nella 0.5]"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Quando NEXUM ha ricevuto o calcolato il saldo. [Nuovo nella 0.5]"
+    },
+    "balances": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "type",
+          "unit",
+          "accrued",
+          "used",
+          "approved_future",
+          "pending",
+          "available"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "vacation",
+              "time_off"
+            ]
+          },
+          "unit": {
+            "enum": [
+              "days",
+              "hours"
+            ],
+            "description": "Una sola unità per voce: voci con unità diverse sono quantità distinte."
+          },
+          "accrued": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "used": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "approved_future": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "pending": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "available": {
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

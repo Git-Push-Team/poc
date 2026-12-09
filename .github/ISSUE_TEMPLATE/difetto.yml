@@ -1,0 +1,74 @@
+# I titoli dei campi "Ruolo" e "Stima in ore" li legge il workflow comune: non cambiarli.
+name: Difetto
+description: Il PoC si comporta in modo diverso dal previsto.
+title: "[BUG] "
+labels: ["bug"]
+projects: ["Git-Push-Team/1"]
+body:
+  - type: textarea
+    id: atteso
+    attributes:
+      label: Comportamento atteso
+    validations:
+      required: true
+  - type: textarea
+    id: osservato
+    attributes:
+      label: Comportamento osservato
+      description: Con il messaggio d'errore, se c'è. Mai token, chiavi o dati personali.
+    validations:
+      required: true
+  - type: textarea
+    id: riprodurre
+    attributes:
+      label: Come riprodurlo
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: dropdown
+    id: componente
+    attributes:
+      label: Componente
+      options:
+        - Porta NEXUM
+        - Adattatore simulato
+        - Adattatore HTTP
+        - Modello ed embedding
+        - Conoscenza
+        - Server MCP
+        - Orchestratore
+        - Operazioni
+        - Traccia
+        - Valutazione
+        - API e chat
+        - Infrastruttura
+        - Documentazione del PoC
+        - Altro
+    validations:
+      required: true
+  - type: input
+    id: test
+    attributes:
+      label: Test che lo riproduce
+      description: Si scrive prima della correzione. Si può aggiungere dopo.
+      placeholder: "es. test/nexum/simulated/gateway_test.rb"
+  - type: dropdown
+    id: ruolo
+    attributes:
+      label: Ruolo
+      options:
+        - Responsabile
+        - Amministratore
+        - Analista
+        - Progettista
+        - Programmatore
+        - Verificatore
+    validations:
+      required: true
+  - type: input
+    id: stima
+    attributes:
+      label: Stima in ore
+      placeholder: "es. 3"
+    validations:
+      required: true

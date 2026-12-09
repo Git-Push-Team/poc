@@ -1,0 +1,34 @@
+# concierge/
+
+## Scopo
+
+L'applicazione Rails del PoC. Per ora si avvia, si collega al database e risponde su `/up`.
+
+## Specifiche
+
+- Un'unica applicazione, divisa in fasce: ingresso, applicazione, dominio, porte, adattatori. Una classe usa solo la propria fascia e quelle sotto.
+- Requisiti: RQ-12 (installazione), RV-16 (Rails e RubyLLM).
+
+## Struttura
+
+- `Dockerfile`, `bin/avvia`: immagine di sviluppo; ogni container prepara i database e poi esegue il comando. Servizi in `../docker-compose.yml`.
+- `Gemfile`: librerie con le versioni fissate.
+- `config/database.yml`: connessione, da variabili `DATABASE_*`.
+- `db/`: migrazioni e schema.
+- `test/`: vedi [test/AGENTS.md](test/AGENTS.md).
+
+## Note e decisioni
+
+- Versioni: [ADR-008](../docs/decisioni/ADR-008-versioni-stack.md). Tutte le librerie del PoC sono già nel `Gemfile`, così due tappe in parallelo non si scontrano su `Gemfile.lock`.
+- Niente `credentials` di Rails: i segreti stanno nel file `.env` della radice.
+- Rails tratta ogni cartella di `app/` come radice: i namespace come `Nexum` vanno registrati ([ADR-002](../docs/decisioni/ADR-002-porte-e-adattatori.md)).
+- Il server gira solo in sviluppo. La produzione non fa parte del PoC.
+
+## Progresso
+
+- [x] Scheletro, Docker, database con pgvector (T0, 3 dicembre 2026)
+- [ ] Porta NEXUM e simulato (T1)
+
+## Commenti e aperti
+
+- Il worker per i lavori in background si aggiunge con la conoscenza (T4).
