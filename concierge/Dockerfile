@@ -9,4 +9,5 @@ WORKDIR /poc/concierge
 COPY .ruby-version Gemfile Gemfile.lock ./
 RUN bundle install
 
-CMD ["bin/avvia"]
+ENTRYPOINT ["bin/avvia"]
+CMD ["bin/rails", "server", "-b", "0.0.0.0"]

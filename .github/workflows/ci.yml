@@ -33,7 +33,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
         # Se il confronto non riesce, per prudenza i test partono.
         run: |
-          if git diff --quiet "$BASE" HEAD -- concierge contratto-api .github; then
+          if git diff --quiet "$BASE" HEAD -- concierge contratto-api .github AGENTS.md CLAUDE.md; then
             echo "codice=false" >> "$GITHUB_OUTPUT"
           else
             echo "codice=true" >> "$GITHUB_OUTPUT"

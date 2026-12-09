@@ -15,6 +15,8 @@ services:
 
   concierge:
     build: ./concierge
+    # Ricostruisce a ogni avvio: dopo un git pull non resta un'immagine vecchia.
+    pull_policy: build
     depends_on:
       postgres:
         condition: service_healthy

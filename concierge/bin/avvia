@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Avvio nel container: prepara il database e fa partire il server.
+# Ogni container parte da qui: prepara i database, poi esegue il comando richiesto.
 set -e
 
 rm -f tmp/pids/server.pid
 bin/rails db:prepare
-exec bin/rails server -b 0.0.0.0
+exec "$@"

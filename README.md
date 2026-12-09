@@ -7,19 +7,39 @@ Un *Proof of Concept* (PoC) risponde a una domanda precisa su una tecnologia
 RAG l'assistente trova la regola giusta nel manuale ferie?") con il minimo
 codice indispensabile. I risultati servono a scegliere lo stack per la
 *Technology Baseline* dell'RTB e finiscono nella Specifica Tecnica. Il codice
-dei PoC si può buttare: il prodotto vero nascerà nel repository `mvp`.
+degli esperimenti si può buttare; se `concierge/` diventerà la base dell'MVP lo
+decide il gruppo.
+
+## Avviare il Concierge
+
+Serve solo [Docker Desktop](https://www.docker.com/products/docker-desktop/), avviato. Dalla cartella della repository:
+
+```bash
+docker compose up
+```
+
+La prima volta ci mette qualche minuto. Quando http://localhost:3000/up diventa verde, l'applicazione funziona. Si ferma con Ctrl+C.
+
+I test, da un altro terminale:
+
+```bash
+docker compose run --rm concierge bin/rails test
+```
 
 ## Struttura
 
 ```text
 poc/
-├── esperimenti/
-│   ├── _modello/README.md     la scheda da copiare per ogni nuovo esperimento
-│   └── <nome-esperimento>/    un esperimento per cartella, autonomo
-│       ├── README.md          la scheda compilata: domanda, come provarlo, esito
-│       └── ...                il codice
-└── .github/workflows/         collegamento al Project e comando /ore
+├── concierge/             il prototipo, un'applicazione Rails
+├── contratto-api/eggon/   il contratto delle API di NEXUM, consegnato da Eggon
+├── esperimenti/           prove usa e getta, una cartella ciascuna
+│   └── _modello/          la scheda da copiare per ogni nuovo esperimento
+├── docs/                  piano, decisioni, domande per Eggon
+├── AGENTS.md              la mappa per gli agenti che scrivono codice
+└── .github/               modelli, controlli automatici, Project e comando /ore
 ```
+
+Il lavoro del gruppo è in [docs/piano-lavoro-gruppo.md](docs/piano-lavoro-gruppo.md).
 
 Ogni esperimento è **indipendente**: ha le sue dipendenze e le sue istruzioni
 per essere eseguito, così si può cambiare tecnologia da un esperimento
