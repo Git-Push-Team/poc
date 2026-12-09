@@ -1,6 +1,6 @@
 # Proof of Concept — Git Push Team
 
-Prove tecnologiche per il capitolato **C2 – NEXUM Concierge** (Eggon S.r.l.).
+Prove tecnologiche per il capitolato **C2 – NEXUM Concierge** (Eggon S.R.L.).
 
 Un *Proof of Concept* (PoC) risponde a una domanda precisa su una tecnologia
 ("RubyLLM riesce a instradare le richieste a due provider diversi?", "con la
