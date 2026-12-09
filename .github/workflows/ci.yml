@@ -1,0 +1,87 @@
+# Controlli sul Concierge: RuboCop, caricamento delle classi e test.
+# Parte su ogni PR ma lavora solo se serve. Con un filtro "paths" il controllo
+# obbligatorio resterebbe in attesa per sempre sulle PR che non toccano il codice.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  modifiche:
+    name: Cosa è cambiato
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      codice: ${{ steps.confronto.outputs.codice }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - id: confronto
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        # Se il confronto non riesce, per prudenza i test partono.
+        run: |
+          if git diff --quiet "$BASE" HEAD -- concierge contratto-api .github; then
+            echo "codice=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "codice=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  test:
+    name: RuboCop e test
+    needs: modifiche
+    if: needs.modifiche.outputs.codice == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: concierge
+    env:
+      RAILS_ENV: test
+    services:
+      postgres:
+        image: pgvector/pgvector:0.8.7-pg17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          working-directory: concierge
+          bundler-cache: true
+
+      - run: bin/rubocop
+      - run: bin/rails db:prepare
+      - run: bin/rails zeitwerk:check
+      - run: bin/rails test
+
+  esito:
+    name: Esito CI
+    needs: [modifiche, test]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Controlla che nessun passo sia fallito
+        env:
+          ESITI: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "Esiti: $ESITI"
+          case "$ESITI" in *failure*|*cancelled*) exit 1 ;; esac

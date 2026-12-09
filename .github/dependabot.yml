@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: bundler
+    directory: /concierge
+    schedule: { interval: weekly }
+    labels: ["dipendenze"]
+    groups:
+      minori: { update-types: [minor, patch] }
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    labels: ["dipendenze"]
+
+  - package-ecosystem: docker
+    directory: /concierge
+    schedule: { interval: weekly }
+    labels: ["dipendenze"]
+
+  - package-ecosystem: docker-compose
+    directory: /
+    schedule: { interval: weekly }
+    labels: ["dipendenze"]

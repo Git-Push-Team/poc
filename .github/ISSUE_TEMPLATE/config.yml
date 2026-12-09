@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Piano di lavoro del PoC
+    url: https://github.com/Git-Push-Team/POC/blob/main/docs/piano-lavoro-gruppo.md
+    about: Chi fa cosa, e come si carica un componente.
+  - name: Norme di Progetto
+    url: https://git-push-team.github.io/docs/
+    about: Norme, verbali e documenti consegnati.

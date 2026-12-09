@@ -1,0 +1,79 @@
+# I titoli dei campi "Ruolo" e "Stima in ore" li legge il workflow comune: non cambiarli.
+name: Attività
+description: Un compito di sviluppo del PoC.
+labels: ["attività"]
+projects: ["Git-Push-Team/1"]   # entra nella bacheca GIT PUSH TEAM
+body:
+  - type: textarea
+    id: descrizione
+    attributes:
+      label: Cosa va fatto
+      description: Il risultato atteso, in modo che chiunque capisca quando è finito.
+    validations:
+      required: true
+  - type: dropdown
+    id: componente
+    attributes:
+      label: Componente
+      options:
+        - Porta NEXUM
+        - Adattatore simulato
+        - Adattatore HTTP
+        - Modello ed embedding
+        - Conoscenza
+        - Server MCP
+        - Orchestratore
+        - Operazioni
+        - Traccia
+        - Valutazione
+        - API e chat
+        - Infrastruttura
+        - Documentazione del PoC
+        - Altro
+    validations:
+      required: true
+  - type: input
+    id: requisiti
+    attributes:
+      label: Requisiti coperti
+      placeholder: "es. RF-31, RF-105"
+  - type: textarea
+    id: completamento
+    attributes:
+      label: Quando è finita
+      description: I criteri per considerarla conclusa.
+      value: |
+        - [ ] I test descrivono i requisiti e sono stati visti fallire prima del codice.
+        - [ ] La CI è verde.
+        - [ ] La sotto-mappa AGENTS.md è aggiornata.
+    validations:
+      required: true
+  - type: dropdown
+    id: ruolo
+    attributes:
+      label: Ruolo
+      options:
+        - Responsabile
+        - Amministratore
+        - Analista
+        - Progettista
+        - Programmatore
+        - Verificatore
+    validations:
+      required: true
+  - type: input
+    id: stima
+    attributes:
+      label: Stima in ore
+      placeholder: "es. 3"
+    validations:
+      required: true
+  - type: input
+    id: scadenza
+    attributes:
+      label: Scadenza
+      placeholder: "AAAA-MM-GG"
+  - type: markdown
+    attributes:
+      value: |
+        Le ore si segnano nei commenti, mentre si lavora: `/ore 2` (nel vostro ruolo dello sprint) oppure `/ore 1,5 verificatore`.
