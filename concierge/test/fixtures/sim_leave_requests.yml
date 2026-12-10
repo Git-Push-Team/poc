@@ -1,0 +1,44 @@
+ferie_mario:
+  external_id: ferie-mario
+  sim_employee: mario
+  record_type: vacation
+  status: approved
+  starts_on: 2026-12-28
+  ends_on: 2027-01-05
+
+ferie_rifiutate_mario:
+  external_id: ferie-rifiutate-mario
+  sim_employee: mario
+  record_type: vacation
+  status: rejected
+  starts_on: 2027-01-18
+  ends_on: 2027-01-22
+  reject_reason: Periodo di chiusura contabile
+
+ferie_passate_mario:
+  external_id: ferie-passate-mario
+  sim_employee: mario
+  record_type: vacation
+  status: approved
+  starts_on: 2026-08-10
+  ends_on: 2026-08-21
+
+permesso_mario:
+  external_id: permesso-mario
+  sim_employee: mario
+  record_type: time_off
+  status: approved
+  starts_on: 2026-11-24
+  ends_on: 2026-11-24
+  start_time: "10:00"
+  end_time: "13:00"
+
+permesso_anna:
+  external_id: permesso-anna
+  sim_employee: anna
+  record_type: time_off
+  status: pending
+  starts_on: 2026-12-04
+  ends_on: 2026-12-04
+  start_time: "15:00"
+  end_time: "17:00"
