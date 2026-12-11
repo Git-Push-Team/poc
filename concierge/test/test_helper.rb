@@ -13,10 +13,12 @@ require_relative "../config/environment"
 require "rails/test_help"
 require "webmock/minitest"
 
-Dir[File.join(__dir__, "support", "*.rb")].reject { |file| file.end_with?("_test.rb") }.each { |file| require file }
+Dir[File.join(__dir__, "{support,*/contract}", "*.rb")].reject { |file| file.end_with?("_test.rb") }.each { |file| require file }
 
 module ActiveSupport
   class TestCase
+    set_fixture_class sim_employees: "Nexum::Simulated::SimEmployee",
+                      sim_leave_requests: "Nexum::Simulated::SimLeaveRequest"
     fixtures :all
   end
 end
