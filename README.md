@@ -34,6 +34,7 @@ poc/
 ├── contratto-api/eggon/   il contratto delle API di NEXUM, consegnato da Eggon
 ├── esperimenti/           prove usa e getta, una cartella ciascuna
 │   └── _modello/          la scheda da copiare per ogni nuovo esperimento
+├── qualita/               i casi di valutazione del Concierge
 ├── docs/                  piano, decisioni, domande per Eggon
 ├── AGENTS.md              la mappa per gli agenti che scrivono codice
 └── .github/               modelli, controlli automatici, Project e comando /ore
