@@ -25,7 +25,7 @@ Una NEXUM finta con memoria, per sviluppare, provare e mostrare il Concierge sen
 
 ## Progresso
 
-- [x] Letture, anteprima, inserimento e cancellazione (T1, 3 dicembre 2026)
+- [x] Letture, anteprima, inserimento e cancellazione (T1)
 - [ ] Riepilogo, saldi e approvazione ritardata (T8)
 
 ## Commenti e aperti
