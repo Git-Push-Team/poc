@@ -24,7 +24,8 @@ Serve solo Docker. Dalla radice della repository:
 | `concierge/test/` | test e aiuti per i test | [concierge/test/AGENTS.md](concierge/test/AGENTS.md) |
 | `contratto-api/eggon/` | contratto di Eggon: non si modifica | [README](contratto-api/README.md) |
 | `esperimenti/` | spike usa e getta, una cartella ciascuno | [modello](esperimenti/_modello/README.md) |
-| `docs/` | piano, decisioni, domande, resoconti | – |
+| `qualita/` | casi di valutazione, usati in T7 | [casi](qualita/casi-valutazione.yml) |
+| `docs/` | piano a tappe | – |
 
 Prima di lavorare in una cartella leggi la sua sotto-mappa.
 
@@ -45,7 +46,7 @@ Prima di lavorare in una cartella leggi la sua sotto-mappa.
 ## Alla fine di ogni lavoro
 
 - **Issue:** aggiorna «Progresso» e «Commenti e aperti» nella sotto-mappa.
-- **Tappa:** aggiorna la tabella qui sotto, scrivi `docs/tappe/tappa-N.md` e fermati.
+- **Tappa:** aggiorna la tabella qui sotto e fermati.
 - Una cartella nuova con codice ha il suo `AGENTS.md` e un `CLAUDE.md` con la sola riga `@AGENTS.md`. Forma e lunghezza le controlla un test.
 
 ## Tappe
@@ -65,4 +66,4 @@ Prima di lavorare in una cartella leggi la sua sotto-mappa.
 
 ## Documenti
 
-- [Piano a tappe](docs/piano-tappe.md) e [piano di lavoro del gruppo](docs/piano-lavoro-gruppo.md)
+- [Piano a tappe](docs/piano-tappe.md)

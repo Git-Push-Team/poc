@@ -23,7 +23,6 @@ La porta verso NEXUM: che cosa il Concierge può chiedere, con quali oggetti e q
 - Ogni adattatore passa le stesse prove: `test/nexum/contract/gateway_contract.rb`.
 - Date e orari sono quelli locali della sede (`"09:00"`): nel dominio non ci sono istanti UTC.
 - `Submission` non ripete gli avvisi: l'impronta garantisce che sono quelli dell'anteprima.
-- Decisioni: [ADR-002](../../../docs/decisioni/ADR-002-porte-e-adattatori.md).
 
 ## Progresso
 

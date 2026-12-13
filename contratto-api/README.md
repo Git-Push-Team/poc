@@ -6,4 +6,3 @@ I test leggono esempi e schemi da qui, con `concierge/test/support/bruno_example
 
 Attenzione ai nomi: nell'API `employee_id` è la matricola. L'identificativo del dipendente è `id`.
 
-Perché si usa questo contratto: [ADR-001](../docs/decisioni/ADR-001-contratto-eggon-0-6.md).

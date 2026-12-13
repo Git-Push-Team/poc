@@ -20,9 +20,9 @@ L'applicazione Rails del PoC. Per ora risponde su `/up` e sa parlare con una NEX
 
 ## Note e decisioni
 
-- Versioni: [ADR-008](../docs/decisioni/ADR-008-versioni-stack.md). Tutte le librerie del PoC sono già nel `Gemfile`, così due tappe in parallelo non si scontrano su `Gemfile.lock`.
+- Tutte le librerie del PoC sono già nel `Gemfile`, così due tappe in parallelo non si scontrano su `Gemfile.lock`.
 - Niente `credentials` di Rails: i segreti stanno nel file `.env` della radice.
-- Rails tratta ogni cartella di `app/` come radice: i namespace come `Nexum` si registrano in `config/initializers/autoloading.rb` ([ADR-002](../docs/decisioni/ADR-002-porte-e-adattatori.md)).
+- Rails tratta ogni cartella di `app/` come radice: i namespace come `Nexum` si registrano in `config/initializers/autoloading.rb`.
 - Il server gira solo in sviluppo. La produzione non fa parte del PoC.
 
 ## Progresso

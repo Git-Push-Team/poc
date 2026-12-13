@@ -20,10 +20,6 @@ class CreateSimulatedNexum < ActiveRecord::Migration[8.1]
       t.string :end_time
       t.string :notes
       t.string :reject_reason
-      t.string :origin, null: false, default: "employee"
-      t.string :status_on_create
-      t.string :idempotency_key, index: true
-      t.datetime :cancelled_at
       t.timestamps
     end
   end

@@ -34,12 +34,13 @@ poc/
 ├── contratto-api/eggon/   il contratto delle API di NEXUM, consegnato da Eggon
 ├── esperimenti/           prove usa e getta, una cartella ciascuna
 │   └── _modello/          la scheda da copiare per ogni nuovo esperimento
-├── docs/                  piano, decisioni, domande per Eggon
+├── qualita/               i casi di valutazione del Concierge
+├── docs/                  il piano a tappe del PoC
 ├── AGENTS.md              la mappa per gli agenti che scrivono codice
 └── .github/               modelli, controlli automatici, Project e comando /ore
 ```
 
-Il lavoro del gruppo è in [docs/piano-lavoro-gruppo.md](docs/piano-lavoro-gruppo.md).
+Le tappe del PoC sono in [docs/piano-tappe.md](docs/piano-tappe.md).
 
 Ogni esperimento è **indipendente**: ha le sue dipendenze e le sue istruzioni
 per essere eseguito, così si può cambiare tecnologia da un esperimento

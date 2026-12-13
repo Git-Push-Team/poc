@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Issue** | da aprire |
+| **Issue** | [#14](https://github.com/Git-Push-Team/poc/issues/14) |
 | **Autori** | Claude Code (script), il gruppo (prova sul regolamento vero) |
 | **Stato** | eseguito il 3 dicembre 2026 |
 | **Esito** | ✅ riuscito, scelta da confermare in riunione |

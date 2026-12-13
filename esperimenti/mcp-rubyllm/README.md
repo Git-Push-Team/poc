@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| **Issue** | da aprire |
+| **Issue** | [#14](https://github.com/Git-Push-Team/poc/issues/14) |
 | **Autori** | Claude Code (script), il gruppo (prova con il modello) |
 | **Stato** | eseguito il 3 dicembre 2026 |
 | **Esito** | ✅ riuscito, adozione da confermare in riunione |
@@ -42,4 +42,4 @@ docker compose run --rm prova     # anche la prova con il modello
 
 ## 6. Decisione
 
-Da prendere in riunione. Proposta: in T5 usare il client di RubyLLM con il trasporto interno, come prevede l'[ADR-006](../../docs/decisioni/ADR-006-server-mcp-stateless.md).
+Da prendere in riunione. Proposta: in T5 usare il client di RubyLLM con il trasporto interno, verso un server MCP senza stato.

@@ -2,9 +2,7 @@
 
 Approvato il 3 dicembre 2026. Il PoC va congelato tra il 15 e il 20 gennaio 2027; la candidatura RTB è il 25 gennaio.
 
-Il codice lo scrive Claude Code in questa repository, con i test prima del codice. Il gruppo decide, verifica, prova i servizi veri e carica i componenti in `Git-Push-Team/POC`.
-
-Chi fa cosa e quando è nel [piano di lavoro del gruppo](piano-lavoro-gruppo.md). Le scelte tecniche sono in [decisioni](decisioni/), i punti aperti in [domande per Eggon](domande-eggon.md) e [proposte sui requisiti](proposte-requisiti.md).
+Il codice lo scrive Claude Code, con i test prima del codice. Il gruppo decide, verifica e prova i servizi veri.
 
 ## Calendario
 
@@ -32,10 +30,10 @@ L'ordine non segue i numeri. Le abilità MCP (T5) vengono presto perché sono l'
 
 ## Regole valide per ogni tappa
 
-**Claude Code** scrive i test, li vede fallire, scrive il codice minimo e riordina, con un commit per ogni passo verde. Alla fine aggiorna le mappe `AGENTS.md`, scrive il resoconto `docs/tappe/tappa-N.md` e si ferma.
+**Claude Code** scrive i test, li vede fallire, scrive il codice minimo e riordina, con un commit per ogni passo verde. Alla fine aggiorna le mappe `AGENTS.md` e si ferma.
 
 **Il gruppo**, a fine tappa:
-- il Programmatore legge ed esegue il codice in locale, poi apre la pull request in `POC`;
+- il Programmatore legge ed esegue il codice in locale, poi apre la pull request;
 - il Verificatore prova e approva entro 48 ore (MPC-TV);
 - il Responsabile dà il via libera alla tappa successiva.
 
@@ -62,7 +60,7 @@ Le ore nelle tabelle delle issue misurano la dimensione del lavoro. Le **ore uma
 
 - **Prima:** avviare Docker Desktop sul PC di lavoro (Programmatore, 4 dicembre). Ruby non serve: gira tutto nei container.
 - **Durante:** ratificare le decisioni e l'uso di SimpleCov in riunione (tutti, entro l'8 dicembre).
-- **Dopo:** configurare GitHub in `POC` (Amministratore, entro il 13 dicembre).
+- **Dopo:** configurare GitHub nella repository (Amministratore, entro il 13 dicembre).
 - **Ore umane:** Pr 3, Pt 1, Am 3, Ve 1,5, Re 0,5.
 - **Rischio:** gli script dei container si rompono con i fine riga di Windows. `.gitattributes` li fissa a `eol=lf`.
 
@@ -216,12 +214,11 @@ Ordine: riepilogo e saldi, poi inserimento, poi cancellazione. Requisiti: RF-35,
 | Sintesi dell'architettura e limiti noti | 3 | ogni limite ha il riferimento al requisito o alle specifiche |
 | Copione della demo, con parti vere e simulate | 2 | ogni passo del copione si ripete due volte con lo stesso esito |
 
-- **Gruppo, entro il 18 gennaio:** ultime pull request in `POC` (Programmatore), Technology Baseline (Progettista), prova della demo (tutti), approvazione (Responsabile).
+- **Gruppo, entro il 18 gennaio:** ultime pull request (Programmatore), Technology Baseline (Progettista), prova della demo (tutti), approvazione (Responsabile).
 - **Ore umane:** Pr 3, Pt 5, Ve 4, Am 3, Re 2, An 0,5.
 - **Rischio:** sessione d'esami. Dal 18 gennaio si fanno solo correzioni.
 
 ## Ipotesi
 
 1. Le ore sono stime: si correggono dopo T1.
-2. L'ok sul materiale di Eggon vale anche per `POC`, che è **pubblica**. Se riguardava solo questa copia privata, va detto prima del primo caricamento.
-3. Se cambiano la regione o i modelli di Bedrock, cambia solo la configurazione.
+2. Se cambiano la regione o i modelli di Bedrock, cambia solo la configurazione.

@@ -22,7 +22,7 @@ I test dell'applicazione e gli aiuti che usano.
 
 ## Note e decisioni
 
-- [ADR-004](../../docs/decisioni/ADR-004-minitest-tdd-prove-di-contratto.md): Minitest, TDD e prove di contratto.
+- Minitest, TDD e prove di contratto.
 - Lo schema di ogni esempio si ricava dal testo `docs` della collection: Eggon non lo indica altrove.
 - Per provare le soglie di copertura in locale: `docker compose run --rm -e CI=1 concierge bin/rails test`.
 

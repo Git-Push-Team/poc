@@ -30,4 +30,4 @@ Una NEXUM finta con memoria, per sviluppare, provare e mostrare il Concierge sen
 
 ## Commenti e aperti
 
-- Dove il contratto è ancora in bozza vale la lettura più prudente: le domande sono in [docs/domande-eggon.md](../../../../docs/domande-eggon.md).
+- Dove il contratto è ancora in bozza vale la lettura più prudente.
