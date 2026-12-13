@@ -1,0 +1,11 @@
+name: esperimento-pdf-porzioni
+services:
+  prova:
+    image: ruby:3.4.13
+    working_dir: /esperimento
+    command: ruby prova.rb
+    volumes:
+      - .:/esperimento
+      - gemme:/usr/local/bundle
+volumes:
+  gemme:

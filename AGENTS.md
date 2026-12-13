@@ -19,10 +19,11 @@ Serve solo Docker. Dalla radice della repository:
 | Cartella | Contenuto | Sotto-mappa |
 |---|---|---|
 | `concierge/` | applicazione Rails | [concierge/AGENTS.md](concierge/AGENTS.md) |
+| `concierge/app/nexum/` | porta verso NEXUM | [concierge/app/nexum/AGENTS.md](concierge/app/nexum/AGENTS.md) |
+| `concierge/app/nexum/simulated/` | NEXUM finta | [concierge/app/nexum/simulated/AGENTS.md](concierge/app/nexum/simulated/AGENTS.md) |
 | `concierge/test/` | test e aiuti per i test | [concierge/test/AGENTS.md](concierge/test/AGENTS.md) |
 | `contratto-api/eggon/` | contratto di Eggon: non si modifica | [README](contratto-api/README.md) |
 | `esperimenti/` | spike usa e getta, una cartella ciascuno | [modello](esperimenti/_modello/README.md) |
-| `qualita/` | casi di valutazione, usati in T7 | [casi](qualita/casi-valutazione.yml) |
 | `docs/` | piano, decisioni, domande, resoconti | – |
 
 Prima di lavorare in una cartella leggi la sua sotto-mappa.
@@ -52,7 +53,7 @@ Prima di lavorare in una cartella leggi la sua sotto-mappa.
 | Tappa | Stato |
 |---|---|
 | T0 Fondamenta | fatta il 3 dicembre 2026, da verificare |
-| T1 Porta NEXUM e simulato | da fare |
+| T1 Porta NEXUM e simulato | fatta il 3 dicembre 2026, da verificare |
 | T3 Modello ed embedding | da fare |
 | T5 Server MCP | da fare |
 | T4 Conoscenza | da fare |

@@ -34,7 +34,6 @@ poc/
 ├── contratto-api/eggon/   il contratto delle API di NEXUM, consegnato da Eggon
 ├── esperimenti/           prove usa e getta, una cartella ciascuna
 │   └── _modello/          la scheda da copiare per ogni nuovo esperimento
-├── qualita/               i casi di valutazione del Concierge
 ├── docs/                  piano, decisioni, domande per Eggon
 ├── AGENTS.md              la mappa per gli agenti che scrivono codice
 └── .github/               modelli, controlli automatici, Project e comando /ore
@@ -74,4 +73,6 @@ all'altro senza conflitti.
 
 | Esperimento | Domanda | Esito |
 | --- | --- | --- |
-| _nessuno per ora_ | | |
+| [`rubyllm-bedrock`](esperimenti/rubyllm-bedrock/README.md) | Un modello su Bedrock usa insieme strumenti e risposta JSON? | ✅ sì |
+| [`mcp-rubyllm`](esperimenti/mcp-rubyllm/README.md) | Il modello usa il server MCP senza conoscere l'identità? | ✅ sì |
+| [`pdf-porzioni`](esperimenti/pdf-porzioni/README.md) | Dal regolamento si ricavano sezioni intere? | ✅ sì |

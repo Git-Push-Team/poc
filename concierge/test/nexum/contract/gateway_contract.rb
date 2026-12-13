@@ -3,6 +3,7 @@ module Nexum
   #   gateway        l'adattatore, con un dipendente dell'email `known_email`
   #   busy_period    un periodo in cui quel dipendente ha delle richieste
   #   free_period    un periodo in cui non ne ha
+  #   draft          una bozza che NEXUM accetta, non ancora inviata
   module GatewayContract
     extend ActiveSupport::Concern
 
@@ -41,6 +42,47 @@ module Nexum
 
       test "contratto: una richiesta inesistente è un errore riconoscibile (RF-38)" do
         assert_raises(RequestNotFound) { gateway.leave_request(employee, SecureRandom.uuid) }
+      end
+
+      test "contratto: l'anteprima dice quantità e stato, senza creare nulla (RF-47)" do
+        preview = gateway.preview(employee, draft)
+
+        assert_predicate preview.quantity.hours, :positive?
+        assert_includes %w[pending approved], preview.status_on_create
+        assert_equal [], gateway.leave_requests(employee, period: draft.period)
+      end
+
+      test "contratto: ripetere con la stessa chiave non crea una seconda richiesta (RF-53)" do
+        key = SecureRandom.uuid
+        digest = gateway.preview(employee, draft).digest
+
+        first = gateway.submit(employee, draft, key:, digest:)
+        second = gateway.submit(employee, draft, key:, digest:)
+
+        assert_equal first.request.id, second.request.id
+        assert_equal [ false, true ], [ first.replayed, second.replayed ]
+      end
+
+      test "contratto: un doppione con un'altra chiave è rifiutato e indica l'originale (RF-52)" do
+        digest = gateway.preview(employee, draft).digest
+        original = gateway.submit(employee, draft, key: SecureRandom.uuid, digest:).request
+
+        error = assert_raises(Rejected) { gateway.submit(employee, draft, key: SecureRandom.uuid, digest:) }
+
+        assert_equal [ "duplicate_request", original.id ], [ error.code, error.existing_request_id ]
+      end
+
+      test "contratto: se l'anteprima non vale più non si registra nulla (RF-50)" do
+        assert_raises(PreviewChanged) { gateway.submit(employee, draft, key: SecureRandom.uuid, digest: "0" * 64) }
+      end
+
+      test "contratto: cancellare due volte non è un errore (RF-53, RF-54)" do
+        digest = gateway.preview(employee, draft).digest
+        id = gateway.submit(employee, draft, key: SecureRandom.uuid, digest:).request.id
+
+        assert_not gateway.cancel(employee, id).already_cancelled
+        assert gateway.cancel(employee, id).already_cancelled
+        assert_raises(RequestNotFound) { gateway.leave_request(employee, id) }
       end
     end
 
