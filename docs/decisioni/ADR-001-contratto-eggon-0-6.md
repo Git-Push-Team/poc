@@ -1,6 +1,6 @@
 # ADR-001 – Contratto NEXUM: specifiche di Eggon 0.6
 
-**Stato:** proposta, da ratificare a verbale. **Data:** 3 dicembre 2026.
+**Stato:** proposta, da ratificare a verbale. 
 
 ## Contesto
 
