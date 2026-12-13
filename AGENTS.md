@@ -52,20 +52,17 @@ Prima di lavorare in una cartella leggi la sua sotto-mappa.
 
 | Tappa | Stato |
 |---|---|
-| T0 Fondamenta | fatta il 3 dicembre 2026, da verificare |
-| T1 Porta NEXUM e simulato | fatta il 3 dicembre 2026, da verificare |
+| T0 Fondamenta | fatta |
+| T1 Porta NEXUM e simulato | fatta |
 | T3 Modello ed embedding | da fare |
 | T5 Server MCP | da fare |
 | T4 Conoscenza | da fare |
 | T6 Orchestratore, API e chat | da fare |
 | T7 Traccia e valutazione | da fare |
 | T2 Adattatore HTTP di Eggon | da fare |
-| T8 Operazioni | facoltativa, si decide l'11 gennaio |
+| T8 Operazioni | facoltativa |
 | T9 Rifinitura | da fare |
 
 ## Documenti
 
 - [Piano a tappe](docs/piano-tappe.md) e [piano di lavoro del gruppo](docs/piano-lavoro-gruppo.md)
-- [Decisioni](docs/decisioni/), valide come proposte finché non sono a verbale
-- [Proposte sui requisiti](docs/proposte-requisiti.md) e [domande per Eggon](docs/domande-eggon.md)
-- `contesto/`: materiale di lavoro locale, escluso da git
