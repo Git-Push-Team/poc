@@ -21,6 +21,7 @@ Serve solo Docker. Dalla radice della repository:
 | `concierge/` | applicazione Rails | [concierge/AGENTS.md](concierge/AGENTS.md) |
 | `concierge/app/nexum/` | porta verso NEXUM | [concierge/app/nexum/AGENTS.md](concierge/app/nexum/AGENTS.md) |
 | `concierge/app/nexum/simulated/` | NEXUM finta | [concierge/app/nexum/simulated/AGENTS.md](concierge/app/nexum/simulated/AGENTS.md) |
+| `concierge/app/llm/` | porte verso il modello e gli embedding | [concierge/app/llm/AGENTS.md](concierge/app/llm/AGENTS.md) |
 | `concierge/test/` | test e aiuti per i test | [concierge/test/AGENTS.md](concierge/test/AGENTS.md) |
 | `contratto-api/eggon/` | contratto di Eggon: non si modifica | [README](contratto-api/README.md) |
 | `esperimenti/` | spike usa e getta, una cartella ciascuno | [modello](esperimenti/_modello/README.md) |
