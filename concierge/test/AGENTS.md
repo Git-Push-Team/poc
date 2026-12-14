@@ -16,8 +16,9 @@ I test dell'applicazione e gli aiuti che usano.
 - `foundations/`: controlli su database, rete, modelli di issue e mappe.
 - `nexum/`: porta, simulato e prove di contratto (`contract/gateway_contract.rb`), da includere nei test di ogni adattatore.
 - `llm/`: porte verso il modello e prove di contratto (`contract/`), da includere nei test di ogni adattatore.
+- `models/`, `trace/`: utenti di prova e traccia delle chiamate.
 - `tasks/`: comandi `rails`.
-- `fixtures/`: dati di prova, usati anche da `db:seed`.
+- `fixtures/`: dati di prova, usati anche da `db:seed`. Tre utenti in due aziende: Mario e Anna in Azienda Uno, Sara in Azienda Due.
 - `integration/`: richieste HTTP all'applicazione.
 - `support/bruno_examples.rb`: esempi e schemi di Eggon. `find` cerca un esempio, `schema_errors` controlla un corpo.
 - `support/fake_chat.rb`, `fake_embedder.rb`: i modelli finti, senza rete e senza costi. `bedrock_responses.rb` fa rispondere Bedrock senza rete.

@@ -1,0 +1,7 @@
+uno:
+  name: Azienda Uno
+  nexum_credential_ref: azienda-uno
+
+due:
+  name: Azienda Due
+  nexum_credential_ref: azienda-due
