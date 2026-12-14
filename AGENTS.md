@@ -28,7 +28,7 @@ Serve solo Docker. Dalla radice della repository:
 | `contratto-api/eggon/` | contratto di Eggon: non si modifica | [README](contratto-api/README.md) |
 | `esperimenti/` | spike usa e getta, una cartella ciascuno | [modello](esperimenti/_modello/README.md) |
 | `qualita/` | casi di valutazione, usati in T7 | [casi](qualita/casi-valutazione.yml) |
-| `docs/` | piano a tappe | – |
+| `docs/` | piano a tappe e resoconti delle tappe (`docs/tappe/`) | – |
 
 Prima di lavorare in una cartella leggi la sua sotto-mappa.
 
@@ -58,8 +58,8 @@ Prima di lavorare in una cartella leggi la sua sotto-mappa.
 |---|---|
 | T0 Fondamenta | fatta |
 | T1 Porta NEXUM e simulato | fatta |
-| T3 Modello ed embedding | da fare |
-| T5 Server MCP | da fare |
+| T3 Modello ed embedding | fatta, da verificare |
+| T5 Server MCP | fatta, da verificare |
 | T4 Conoscenza | da fare |
 | T6 Orchestratore, API e chat | da fare |
 | T7 Traccia e valutazione | da fare |

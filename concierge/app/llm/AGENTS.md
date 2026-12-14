@@ -34,4 +34,4 @@ Le porte verso il modello che scrive le risposte e verso quello che trasforma i 
 
 - Modello di chat proposto: Claude Haiku. Da mettere a verbale.
 - Le risposte di Bedrock nei test sono scritte a mano nel suo formato. La conferma con il servizio vero è `bin/rails llm:prova`.
-- Gli strumenti MCP diventano `Llm::Tool` in T5.
+- Gli strumenti MCP arrivano già pronti da `Mcp::Toolset`.
