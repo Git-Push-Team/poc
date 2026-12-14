@@ -20,7 +20,8 @@ I test dell'applicazione e gli aiuti che usano.
 - `fixtures/`: dati di prova, usati anche da `db:seed`.
 - `integration/`: richieste HTTP all'applicazione.
 - `support/bruno_examples.rb`: esempi e schemi di Eggon. `find` cerca un esempio, `schema_errors` controlla un corpo.
-- `support/fake_chat.rb`, `fake_embedder.rb`: i modelli finti, senza rete e senza costi.
+- `support/fake_chat.rb`, `fake_embedder.rb`: i modelli finti, senza rete e senza costi. `bedrock_responses.rb` fa rispondere Bedrock senza rete.
+- `support/environment_variables.rb`: `with_env`, per i test che dipendono dalla configurazione.
 
 ## Note e decisioni
 
@@ -32,7 +33,7 @@ I test dell'applicazione e gli aiuti che usano.
 
 - [x] Copertura, blocco della rete, lettura della collection (T0, 3 dicembre 2026)
 - [x] Prove di contratto della porta NEXUM (T1, 3 dicembre 2026)
-- [x] Prove di contratto delle porte verso il modello (T3)
+- [x] Prove di contratto delle porte verso il modello e degli adattatori RubyLLM (T3)
 
 ## Commenti e aperti
 

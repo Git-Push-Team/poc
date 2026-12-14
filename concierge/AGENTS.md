@@ -2,7 +2,7 @@
 
 ## Scopo
 
-L'applicazione Rails del PoC. Per ora risponde su `/up` e sa parlare con una NEXUM finta.
+L'applicazione Rails del PoC. Per ora risponde su `/up` e sa parlare con una NEXUM finta e con un modello su Bedrock.
 
 ## Specifiche
 
@@ -30,7 +30,8 @@ L'applicazione Rails del PoC. Per ora risponde su `/up` e sa parlare con una NEX
 
 - [x] Scheletro, Docker, database con pgvector (T0, 3 dicembre 2026)
 - [x] Porta NEXUM e simulato (T1, 3 dicembre 2026)
-- [ ] Modello ed embedding (T3)
+- [x] Modello ed embedding (T3)
+- [ ] Server MCP (T5)
 
 ## Commenti e aperti
 

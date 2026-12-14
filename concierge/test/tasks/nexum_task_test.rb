@@ -1,4 +1,5 @@
 require "test_helper"
+require "rake"
 
 class NexumTaskTest < ActiveSupport::TestCase
   test "nexum:prova percorre lettura, inserimento e cancellazione senza lasciare tracce" do
