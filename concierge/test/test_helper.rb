@@ -17,8 +17,6 @@ Dir[File.join(__dir__, "{support,*/contract}", "*.rb")].reject { |file| file.end
 
 module ActiveSupport
   class TestCase
-    set_fixture_class sim_employees: "Nexum::Simulated::SimEmployee",
-                      sim_leave_requests: "Nexum::Simulated::SimLeaveRequest"
     fixtures :all
   end
 end

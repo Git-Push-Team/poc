@@ -35,12 +35,12 @@ poc/
 ├── esperimenti/           prove usa e getta, una cartella ciascuna
 │   └── _modello/          la scheda da copiare per ogni nuovo esperimento
 ├── qualita/               i casi di valutazione del Concierge
-├── docs/                  piano, decisioni, domande per Eggon
+├── docs/                  il piano a tappe del PoC
 ├── AGENTS.md              la mappa per gli agenti che scrivono codice
 └── .github/               modelli, controlli automatici, Project e comando /ore
 ```
 
-Il lavoro del gruppo è in [docs/piano-lavoro-gruppo.md](docs/piano-lavoro-gruppo.md).
+Le tappe del PoC sono in [docs/piano-tappe.md](docs/piano-tappe.md).
 
 Ogni esperimento è **indipendente**: ha le sue dipendenze e le sue istruzioni
 per essere eseguito, così si può cambiare tecnologia da un esperimento
@@ -74,4 +74,6 @@ all'altro senza conflitti.
 
 | Esperimento | Domanda | Esito |
 | --- | --- | --- |
-| _nessuno per ora_ | | |
+| [`rubyllm-bedrock`](esperimenti/rubyllm-bedrock/README.md) | Un modello su Bedrock usa insieme strumenti e risposta JSON? | ✅ sì |
+| [`mcp-rubyllm`](esperimenti/mcp-rubyllm/README.md) | Il modello usa il server MCP senza conoscere l'identità? | ✅ sì |
+| [`pdf-porzioni`](esperimenti/pdf-porzioni/README.md) | Dal regolamento si ricavano sezioni intere? | ✅ sì |

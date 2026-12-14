@@ -19,11 +19,13 @@ Serve solo Docker. Dalla radice della repository:
 | Cartella | Contenuto | Sotto-mappa |
 |---|---|---|
 | `concierge/` | applicazione Rails | [concierge/AGENTS.md](concierge/AGENTS.md) |
+| `concierge/app/nexum/` | porta verso NEXUM | [concierge/app/nexum/AGENTS.md](concierge/app/nexum/AGENTS.md) |
+| `concierge/app/nexum/simulated/` | NEXUM finta | [concierge/app/nexum/simulated/AGENTS.md](concierge/app/nexum/simulated/AGENTS.md) |
 | `concierge/test/` | test e aiuti per i test | [concierge/test/AGENTS.md](concierge/test/AGENTS.md) |
 | `contratto-api/eggon/` | contratto di Eggon: non si modifica | [README](contratto-api/README.md) |
 | `esperimenti/` | spike usa e getta, una cartella ciascuno | [modello](esperimenti/_modello/README.md) |
 | `qualita/` | casi di valutazione, usati in T7 | [casi](qualita/casi-valutazione.yml) |
-| `docs/` | piano, decisioni, domande, resoconti | – |
+| `docs/` | piano a tappe | – |
 
 Prima di lavorare in una cartella leggi la sua sotto-mappa.
 
@@ -44,27 +46,24 @@ Prima di lavorare in una cartella leggi la sua sotto-mappa.
 ## Alla fine di ogni lavoro
 
 - **Issue:** aggiorna «Progresso» e «Commenti e aperti» nella sotto-mappa.
-- **Tappa:** aggiorna la tabella qui sotto, scrivi `docs/tappe/tappa-N.md` e fermati.
+- **Tappa:** aggiorna la tabella qui sotto e fermati.
 - Una cartella nuova con codice ha il suo `AGENTS.md` e un `CLAUDE.md` con la sola riga `@AGENTS.md`. Forma e lunghezza le controlla un test.
 
 ## Tappe
 
 | Tappa | Stato |
 |---|---|
-| T0 Fondamenta | fatta il 3 dicembre 2026, da verificare |
-| T1 Porta NEXUM e simulato | da fare |
+| T0 Fondamenta | fatta |
+| T1 Porta NEXUM e simulato | fatta |
 | T3 Modello ed embedding | da fare |
 | T5 Server MCP | da fare |
 | T4 Conoscenza | da fare |
 | T6 Orchestratore, API e chat | da fare |
 | T7 Traccia e valutazione | da fare |
 | T2 Adattatore HTTP di Eggon | da fare |
-| T8 Operazioni | facoltativa, si decide l'11 gennaio |
+| T8 Operazioni | facoltativa |
 | T9 Rifinitura | da fare |
 
 ## Documenti
 
-- [Piano a tappe](docs/piano-tappe.md) e [piano di lavoro del gruppo](docs/piano-lavoro-gruppo.md)
-- [Decisioni](docs/decisioni/), valide come proposte finché non sono a verbale
-- [Proposte sui requisiti](docs/proposte-requisiti.md) e [domande per Eggon](docs/domande-eggon.md)
-- `contesto/`: materiale di lavoro locale, escluso da git
+- [Piano a tappe](docs/piano-tappe.md)

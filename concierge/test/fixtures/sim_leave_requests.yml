@@ -1,3 +1,6 @@
+_fixture:
+  model_class: Nexum::Simulated::SimLeaveRequest
+
 ferie_mario:
   external_id: ferie-mario
   sim_employee: mario

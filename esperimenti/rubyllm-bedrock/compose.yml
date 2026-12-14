@@ -1,0 +1,14 @@
+name: esperimento-rubyllm-bedrock
+services:
+  prova:
+    image: ruby:3.4.13
+    working_dir: /esperimento
+    command: ruby prova.rb
+    env_file:
+      - path: .env
+        required: true
+    volumes:
+      - .:/esperimento
+      - gemme:/usr/local/bundle
+volumes:
+  gemme:
