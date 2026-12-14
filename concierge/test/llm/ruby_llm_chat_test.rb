@@ -37,6 +37,23 @@ class Llm::RubyLlmChatTest < ActiveSupport::TestCase
     assert_requested(:post, BedrockResponses::HOST, body: /ferie di Natale/, times: 1)
   end
 
+  test "gli strumenti usati nei messaggi prima tornano al modello con i loro risultati" do
+    used = Llm::ToolCall.new(name: "elenca_richieste", arguments: { "stato" => "approvata" }, result: "ferie di Natale")
+    messages = [ *question, Llm::Message.new(role: :assistant, text: "Una.", tool_calls: [ used ]), *question ]
+
+    reply = chat_with("Sì.").complete(messages:, tools: [ tool { "1" } ])
+
+    assert_empty reply.tool_calls
+    assert_requested(:post, BedrockResponses::HOST) do |request|
+      call, result, answer = JSON.parse(request.body)["messages"][1..3]
+
+      assert_equal [ "elenca_richieste", { "stato" => "approvata" } ], call["content"].last.values_at("name", "input")
+      assert_equal call["content"].last["id"], result["content"].first["tool_use_id"]
+      assert_match "ferie di Natale", result.to_json
+      assert_match "Una.", answer.to_json
+    end
+  end
+
   test "un modello che continua a chiedere strumenti viene fermato" do
     call = Llm::ToolCall.new(name: "elenca_richieste", arguments: {})
 
