@@ -14,6 +14,7 @@ L'applicazione Rails del PoC. Per ora risponde su `/up` e sa parlare con una NEX
 - `Dockerfile`, `bin/avvia`: immagine di sviluppo; ogni container prepara i database e poi esegue il comando. Servizi in `../docker-compose.yml`.
 - `Gemfile`: librerie con le versioni fissate.
 - `app/nexum/`: porta verso NEXUM, vedi [app/nexum/AGENTS.md](app/nexum/AGENTS.md).
+- `app/llm/`: porte verso il modello e gli embedding, vedi [app/llm/AGENTS.md](app/llm/AGENTS.md).
 - `config/database.yml`: connessione, da variabili `DATABASE_*`.
 - `db/`: migrazioni e schema.
 - `test/`: vedi [test/AGENTS.md](test/AGENTS.md).

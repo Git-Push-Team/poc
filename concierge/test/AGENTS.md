@@ -15,10 +15,12 @@ I test dell'applicazione e gli aiuti che usano.
 - `test_helper.rb`: copertura, blocco della rete, caricamento degli aiuti.
 - `foundations/`: controlli su database, rete, modelli di issue e mappe.
 - `nexum/`: porta, simulato e prove di contratto (`contract/gateway_contract.rb`), da includere nei test di ogni adattatore.
+- `llm/`: porte verso il modello e prove di contratto (`contract/`), da includere nei test di ogni adattatore.
 - `tasks/`: comandi `rails`.
 - `fixtures/`: dati di prova, usati anche da `db:seed`.
 - `integration/`: richieste HTTP all'applicazione.
 - `support/bruno_examples.rb`: esempi e schemi di Eggon. `find` cerca un esempio, `schema_errors` controlla un corpo.
+- `support/fake_chat.rb`, `fake_embedder.rb`: i modelli finti, senza rete e senza costi.
 
 ## Note e decisioni
 
@@ -30,6 +32,7 @@ I test dell'applicazione e gli aiuti che usano.
 
 - [x] Copertura, blocco della rete, lettura della collection (T0, 3 dicembre 2026)
 - [x] Prove di contratto della porta NEXUM (T1, 3 dicembre 2026)
+- [x] Prove di contratto delle porte verso il modello (T3)
 
 ## Commenti e aperti
 
