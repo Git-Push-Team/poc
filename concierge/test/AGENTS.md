@@ -38,7 +38,7 @@ I test dell'applicazione e gli aiuti che usano.
 - [x] Prove di contratto della porta NEXUM (T1, 3 dicembre 2026)
 - [x] Prove di contratto delle porte verso il modello e degli adattatori RubyLLM (T3)
 - [x] Strumenti MCP e tentativi di leggere i dati altrui (T5)
-- [ ] Fonti, versioni e porzioni (T4)
+- [x] Fonti, versioni e porzioni (T4)
 
 ## Commenti e aperti
 

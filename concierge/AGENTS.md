@@ -20,7 +20,7 @@ L'applicazione Rails del PoC. Per ora un modello su Bedrock legge, tramite il se
 - `app/models/`: aziende, utenti di prova e righe della traccia.
 - `app/trace/`: traccia delle chiamate, vedi [app/trace/AGENTS.md](app/trace/AGENTS.md).
 - `config/database.yml`: connessione, da variabili `DATABASE_*`.
-- `db/`: migrazioni e schema.
+- `db/`: migrazioni e schema. Le tabelle della conoscenza sono `sources`, `source_versions` e `portions`.
 - `test/`: vedi [test/AGENTS.md](test/AGENTS.md).
 
 ## Note e decisioni
