@@ -44,7 +44,7 @@ I test dell'applicazione e gli aiuti che usano.
 - [x] Fonti, versioni e porzioni (T4)
 - [x] Divisione dei PDF in porzioni (T4)
 - [x] Importazione in sottofondo e comandi `fonti:` (T4)
-- [ ] Ricerca nelle fonti e strategie `full` e `rag` (T4)
+- [x] Ricerca nelle fonti e strategie `full` e `rag` (T4)
 
 ## Commenti e aperti
 

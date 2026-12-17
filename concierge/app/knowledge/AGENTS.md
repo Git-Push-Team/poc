@@ -42,8 +42,9 @@ Le fonti di un'azienda, come il regolamento di ferie e permessi: le loro version
 - [x] Fonti, versioni e porzioni (T4)
 - [x] Lettura dei PDF e divisione in porzioni (T4)
 - [x] Importazione in sottofondo con `fonti:importa` (T4)
-- [ ] Ricerca nelle fonti, strategie `full` e `rag` (T4)
+- [x] Ricerca nelle fonti, strategie `full` e `rag` (T4)
 
 ## Commenti e aperti
 
+- L'importazione chiede sempre i vettori a Bedrock, anche con `full`: senza chiavi valide la versione va in errore con il motivo.
 - Da decidere nel gruppo: se una versione in errore si può rielaborare (RF-87), e dove sta la categoria che le citazioni devono mostrare (RF-24): i requisiti la mettono sul bucket.

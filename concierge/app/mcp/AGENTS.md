@@ -32,7 +32,7 @@ Il server MCP che dà al modello gli strumenti per leggere le richieste di ferie
 - [x] Token interno ed endpoint `/mcp` (T5)
 - [x] Strumenti `elenca_richieste` e `stato_richiesta` (T5)
 - [x] Comando `mcp:prova` (T5)
-- [ ] Strumento `cerca_nelle_fonti` (T4)
+- [x] Strumento `cerca_nelle_fonti` (T4)
 
 ## Commenti e aperti
 

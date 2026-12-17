@@ -1,10 +1,12 @@
 module Mcp
   # Il server MCP. Non conserva sessioni: ogni richiesta porta il suo token.
   class Endpoint
-    TOOLS = [ Tools::ListLeaveRequests, Tools::RequestStatus ].freeze
+    TOOLS = [ Tools::ListLeaveRequests, Tools::RequestStatus, Tools::SearchSources ].freeze
 
-    def initialize(nexum: ->(company) { company.nexum }, recorder: Trace::Recorder.new, logger: Rails.logger)
-      @context = { nexum:, recorder: }
+    def initialize(
+      nexum: ->(company) { company.nexum }, recorder: Trace::Recorder.new, knowledge: Knowledge.strategy, logger: Rails.logger
+    )
+      @context = { nexum:, recorder:, knowledge: }
       # Senza il testo dell'errore, che potrebbe contenere dati personali.
       report = ->(error, _) { logger.error("Server MCP: #{error.class} in #{error.backtrace&.first}") }
       @configuration = MCP::Configuration.new(exception_reporter: report)
