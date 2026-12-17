@@ -24,6 +24,7 @@ Serve solo Docker. Dalla radice della repository:
 | `concierge/app/llm/` | porte verso il modello e gli embedding | [concierge/app/llm/AGENTS.md](concierge/app/llm/AGENTS.md) |
 | `concierge/app/mcp/` | server MCP, token interno e strumenti di lettura | [concierge/app/mcp/AGENTS.md](concierge/app/mcp/AGENTS.md) |
 | `concierge/app/trace/` | traccia delle chiamate agli strumenti | [concierge/app/trace/AGENTS.md](concierge/app/trace/AGENTS.md) |
+| `concierge/app/knowledge/` | fonti, versioni e porzioni | [concierge/app/knowledge/AGENTS.md](concierge/app/knowledge/AGENTS.md) |
 | `concierge/test/` | test e aiuti per i test | [concierge/test/AGENTS.md](concierge/test/AGENTS.md) |
 | `contratto-api/eggon/` | contratto di Eggon: non si modifica | [README](contratto-api/README.md) |
 | `esperimenti/` | spike usa e getta, una cartella ciascuno | [modello](esperimenti/_modello/README.md) |
@@ -58,9 +59,9 @@ Prima di lavorare in una cartella leggi la sua sotto-mappa.
 |---|---|
 | T0 Fondamenta | fatta |
 | T1 Porta NEXUM e simulato | fatta |
-| T3 Modello ed embedding | fatta, da verificare |
+| T3 Modello ed embedding | fatta |
 | T5 Server MCP | fatta, da verificare |
-| T4 Conoscenza | da fare |
+| T4 Conoscenza | in corso |
 | T6 Orchestratore, API e chat | da fare |
 | T7 Traccia e valutazione | da fare |
 | T2 Adattatore HTTP di Eggon | da fare |

@@ -18,6 +18,7 @@ I test dell'applicazione e gli aiuti che usano.
 - `llm/`: porte verso il modello e prove di contratto (`contract/`), da includere nei test di ogni adattatore.
 - `models/`, `trace/`: utenti di prova e traccia delle chiamate.
 - `mcp/`: token interno, strumenti e tentativi di leggere i dati altrui. `support/mcp_tools.rb` usa gli strumenti come il modello, passando dal protocollo MCP.
+- `knowledge/`: fonti, versioni con i loro stati e porzioni.
 - `tasks/`: comandi `rails`.
 - `fixtures/`: dati di prova, usati anche da `db:seed`. Tre utenti in due aziende: Mario e Anna in Azienda Uno, Sara in Azienda Due.
 - `integration/`: richieste HTTP all'applicazione.
@@ -37,6 +38,7 @@ I test dell'applicazione e gli aiuti che usano.
 - [x] Prove di contratto della porta NEXUM (T1, 3 dicembre 2026)
 - [x] Prove di contratto delle porte verso il modello e degli adattatori RubyLLM (T3)
 - [x] Strumenti MCP e tentativi di leggere i dati altrui (T5)
+- [ ] Fonti, versioni e porzioni (T4)
 
 ## Commenti e aperti
 
