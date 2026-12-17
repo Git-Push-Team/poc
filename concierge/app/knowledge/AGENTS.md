@@ -6,7 +6,7 @@ Le fonti di un'azienda, come il regolamento di ferie e permessi: le loro version
 
 ## Specifiche
 
-- Requisiti: RF-70 e RF-76 (solo PDF testuali), RF-71 (stato dell'elaborazione), RF-72 (porzioni con fonte e versione), RF-83 (motivo dell'errore), RF-84 e RF-85 (la nuova versione prende il posto della precedente), RF-100 (pagina o sezione citata).
+- Requisiti: RF-70 e RF-76 (solo PDF testuali), RF-71 e RP-01 (elaborazione in sottofondo, con il suo stato), RF-72 (porzioni con fonte e versione), RF-83 (motivo dell'errore), RF-84 e RF-85 (la nuova versione prende il posto della precedente), RF-100 (pagina o sezione citata), RF-21–RF-23 e RF-25 (risposte solo dalle fonti dell'azienda), RQ-07 (completezza dell'elaborazione).
 - Stati di una versione: `pending` (in attesa) → `processing` (in elaborazione) → `active` (attiva) → `retired` (ritirata). Da `processing` si può passare anche a `failed` (errore), sempre con il motivo. Nessun altro passaggio è ammesso, e una versione nuova nasce sempre `pending`.
 
 ## Struttura
@@ -17,7 +17,9 @@ Le fonti di un'azienda, come il regolamento di ferie e permessi: le loro version
 - `pdf_splitter.rb`: legge un PDF e lo divide in porzioni, senza toccare il database.
 - `importer.rb`: `submit` crea la versione in attesa con il suo documento e mette in coda l'elaborazione; `import` la elabora, fino ad attiva o a errore con il motivo.
 - `import_job.rb`: il lavoro in sottofondo che chiama `import`.
-- `../../lib/tasks/fonti.rake`: `bin/rails fonti:importa FILE=... TITOLO=... VERSIONE=... AZIENDA=...` e `bin/rails fonti:elenco`.
+- `full_strategy.rb`, `rag_strategy.rb`: le due strategie di ricerca. `search(company:, question:)` dà porzioni delle versioni attive dell'azienda: `full` tutte, `rag` le più vicine alla domanda.
+- `../../config/initializers/knowledge.rb`: `Knowledge.strategy`, scelta con `KNOWLEDGE_STRATEGY` (`full` se manca).
+- `../../lib/tasks/fonti.rake`: `bin/rails fonti:importa FILE=... TITOLO=... VERSIONE=... AZIENDA=...`, `bin/rails fonti:elenco` e `bin/rails fonti:prova EMAIL=... DOMANDA=...`, che fa una domanda al modello vero.
 - `errors/unreadable_pdf.rb`: il PDF non si può dividere; il messaggio dice perché, in italiano.
 
 ## Note e decisioni
@@ -30,6 +32,10 @@ Le fonti di un'azienda, come il regolamento di ferie e permessi: le loro version
 - Un PDF senza testo (una scansione), senza titoli in grassetto o che non è un PDF dà `UnreadablePdf`.
 - Il documento sta allegato alla versione con Active Storage: in sviluppo nella cartella `storage/`, che git ignora; passare a S3 è solo configurazione.
 - I lavori in sottofondo li esegue Solid Queue, con le sue tabelle nello stesso database, nel servizio `worker` di Docker Compose. Un'importazione fallita non si ripete da sola: resta in errore con il motivo.
+- I vettori delle porzioni si calcolano nell'importazione, prima dell'attivazione, qualunque sia la strategia: si può cambiare strategia senza importare di nuovo. La colonna è `vector(1024)`: un'altra `DIMENSIONE_EMBEDDING` richiede una migrazione.
+- Entrambe le strategie cercano solo nelle versioni attive delle fonti dell'azienda di chi scrive: lo controlla la stessa prova di contratto.
+- Le porzioni si citano con il loro id, come `[P12]`: è lo stesso in ogni ricerca, così una risposta si ricollega a fonte, versione e pagina.
+- Si parte da `full`: il regolamento è corto, circa 12 000 caratteri, e il piano B mette il documento intero prima della RAG. Le due strategie si confrontano in T7.
 
 ## Progresso
 

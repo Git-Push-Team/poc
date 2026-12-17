@@ -2,6 +2,10 @@ require "test_helper"
 
 class Knowledge::ImporterTest < ActiveSupport::TestCase
   include ActiveJob::TestHelper
+  include BedrockResponses
+  include EnvironmentVariables
+
+  KEYS = { "AWS_ACCESS_KEY_ID" => "chiave-di-prova", "AWS_SECRET_ACCESS_KEY" => "segreto-di-prova", "AWS_REGION" => "eu-north-1" }.freeze
 
   ARTICLES = [
     TestPdf.bold("Art. 1 – Ferie"), "1. Le ferie si chiedono cinque giorni prima.",
@@ -9,7 +13,10 @@ class Knowledge::ImporterTest < ActiveSupport::TestCase
     TestPdf.bold("Art. 3 – Malattia"), "1. La malattia si comunica entro le 9."
   ].freeze
 
-  setup { @importer = Knowledge::Importer.new }
+  setup do
+    stub_titan
+    @importer = Knowledge::Importer.new
+  end
 
   test "un PDF importato aspetta il lavoro in sottofondo, poi diventa una versione attiva con le sue porzioni (RF-71, RF-72)" do
     version = submit(TestPdf.render(ARTICLES))
@@ -67,7 +74,32 @@ class Knowledge::ImporterTest < ActiveSupport::TestCase
     assert_not_equal first.source, second.source
   end
 
+  test "ogni porzione ha il suo vettore prima che la versione diventi attiva (RP-01)" do
+    version = submit(TestPdf.render(ARTICLES))
+
+    perform_enqueued_jobs
+
+    assert_equal [ 1024, 1024, 1024 ], version.reload.portions.map { it.embedding.size }
+  end
+
+  test "se i vettori non si possono calcolare, la versione va in errore con il motivo e la precedente resta attiva (RF-83, RF-85)" do
+    previous = submit(TestPdf.render(ARTICLES), label: "2026")
+    perform_enqueued_jobs
+    failing = Class.new(Llm::Embedder) { def embed(_) = raise(Llm::Unavailable, "dettaglio interno") }.new
+    version = submit(TestPdf.render(ARTICLES), label: "2027")
+
+    Knowledge::Importer.new(embedder: failing).import(version)
+
+    assert_equal [ "active", "failed" ], [ previous.reload.state, version.reload.state ]
+    assert_match "embedding", version.failure_reason
+    assert_no_match "dettaglio interno", version.failure_reason
+    assert_empty version.portions
+  end
+
   private
+
+  # Il lavoro in sottofondo usa il servizio degli embedding della fabbrica, che senza chiavi rifiuta.
+  def perform_enqueued_jobs(...) = with_env(KEYS) { super }
 
   def submit(pdf, company: companies(:uno), label: "2026", filename: "regolamento.pdf")
     @importer.submit(company:, title: "Regolamento ferie e permessi", label:, io: StringIO.new(pdf), filename:)

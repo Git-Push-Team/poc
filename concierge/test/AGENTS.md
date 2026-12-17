@@ -18,13 +18,14 @@ I test dell'applicazione e gli aiuti che usano.
 - `llm/`: porte verso il modello e prove di contratto (`contract/`), da includere nei test di ogni adattatore.
 - `models/`, `trace/`: utenti di prova e traccia delle chiamate.
 - `mcp/`: token interno, strumenti e tentativi di leggere i dati altrui. `support/mcp_tools.rb` usa gli strumenti come il modello, passando dal protocollo MCP.
-- `knowledge/`: fonti, versioni con i loro stati e porzioni, divisione dei PDF, importazione. I lavori in sottofondo si eseguono con `perform_enqueued_jobs`.
+- `knowledge/`: fonti, versioni con i loro stati e porzioni, divisione dei PDF, importazione, strategie di ricerca con la loro prova di contratto (`contract/strategy_contract.rb`). I lavori in sottofondo si eseguono con `perform_enqueued_jobs`.
+- `support/knowledge_data.rb`: `active_source` crea una fonte attiva con le sue porzioni e i vettori del finto.
 - `support/test_pdf.rb`: scrive PDF piccoli con i caratteri standard. `render` riceve le righe di ogni pagina, `bold` segna un titolo, `scan` imita una scansione.
 - `tasks/`: comandi `rails`.
 - `fixtures/`: dati di prova, usati anche da `db:seed`. Tre utenti in due aziende: Mario e Anna in Azienda Uno, Sara in Azienda Due.
 - `integration/`: richieste HTTP all'applicazione.
 - `support/bruno_examples.rb`: esempi e schemi di Eggon. `find` cerca un esempio, `schema_errors` controlla un corpo.
-- `support/fake_chat.rb`, `fake_embedder.rb`: i modelli finti, senza rete e senza costi. `bedrock_responses.rb` fa rispondere Bedrock senza rete.
+- `support/fake_chat.rb`, `fake_embedder.rb`: i modelli finti, senza rete e senza costi. `bedrock_responses.rb` fa rispondere Bedrock senza rete: `stub_claude` con testi e strumenti, `stub_titan` con i vettori del finto.
 - `support/environment_variables.rb`: `with_env`, per i test che dipendono dalla configurazione.
 
 ## Note e decisioni
@@ -43,6 +44,7 @@ I test dell'applicazione e gli aiuti che usano.
 - [x] Fonti, versioni e porzioni (T4)
 - [x] Divisione dei PDF in porzioni (T4)
 - [x] Importazione in sottofondo e comandi `fonti:` (T4)
+- [ ] Ricerca nelle fonti e strategie `full` e `rag` (T4)
 
 ## Commenti e aperti
 

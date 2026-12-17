@@ -14,6 +14,15 @@ module BedrockResponses
     end
   end
 
+  # I vettori sono quelli di Llm::FakeEmbedder: testi simili danno vettori vicini, come con Titan.
+  def stub_titan
+    embedder = Llm::FakeEmbedder.new
+
+    stub_request(:post, %r{/model/amazon\.titan-embed}).to_return do |request|
+      json({ embedding: embedder.embed([ JSON.parse(request.body)["inputText"] ]).first, inputTextTokenCount: 1 })
+    end
+  end
+
   def stub_claude(*replies)
     stub_request(:post, HOST).to_return(*replies.map { claude_response(it) })
   end
