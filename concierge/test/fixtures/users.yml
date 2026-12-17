@@ -1,0 +1,14 @@
+mario:
+  company: uno
+  email: mario.rossi@example.com
+  nexum_email: mario.rossi@example.com
+
+anna:
+  company: uno
+  email: anna.bianchi@example.com
+  nexum_email: anna.bianchi@example.com
+
+sara:
+  company: due
+  email: sara.verdi@example.org
+  nexum_email: sara.verdi@example.org

@@ -15,6 +15,8 @@ L'applicazione Rails del PoC. Per ora risponde su `/up` e sa parlare con una NEX
 - `Gemfile`: librerie con le versioni fissate.
 - `app/nexum/`: porta verso NEXUM, vedi [app/nexum/AGENTS.md](app/nexum/AGENTS.md).
 - `app/llm/`: porte verso il modello e gli embedding, vedi [app/llm/AGENTS.md](app/llm/AGENTS.md).
+- `app/models/`: aziende, utenti di prova e righe della traccia.
+- `app/trace/`: traccia delle chiamate, vedi [app/trace/AGENTS.md](app/trace/AGENTS.md).
 - `config/database.yml`: connessione, da variabili `DATABASE_*`.
 - `db/`: migrazioni e schema.
 - `test/`: vedi [test/AGENTS.md](test/AGENTS.md).
