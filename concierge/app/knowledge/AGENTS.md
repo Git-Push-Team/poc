@@ -7,7 +7,7 @@ Le fonti di un'azienda, come il regolamento di ferie e permessi: le loro version
 ## Specifiche
 
 - Requisiti: RF-71 (stato dell'elaborazione), RF-72 (porzioni con fonte e versione), RF-83 (motivo dell'errore), RF-84 e RF-85 (la nuova versione prende il posto della precedente).
-- Stati di una versione: `pending` (in attesa) → `processing` (in elaborazione) → `active` (attiva) → `retired` (ritirata). Da `processing` si può passare anche a `failed` (errore), sempre con il motivo. Nessun altro passaggio è ammesso.
+- Stati di una versione: `pending` (in attesa) → `processing` (in elaborazione) → `active` (attiva) → `retired` (ritirata). Da `processing` si può passare anche a `failed` (errore), sempre con il motivo. Nessun altro passaggio è ammesso, e una versione nuova nasce sempre `pending`.
 
 ## Struttura
 

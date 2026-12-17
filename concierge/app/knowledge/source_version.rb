@@ -12,6 +12,7 @@ module Knowledge
     has_many :portions
 
     validates :failure_reason, presence: true, if: -> { state == "failed" }
+    validates :state, inclusion: { in: %w[pending], message: "di una versione nuova deve essere pending" }, on: :create
     validate :allowed_transition, on: :update, if: :state_changed?
 
     def start_processing! = update!(state: "processing")
