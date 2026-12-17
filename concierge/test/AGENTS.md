@@ -17,6 +17,7 @@ I test dell'applicazione e gli aiuti che usano.
 - `nexum/`: porta, simulato e prove di contratto (`contract/gateway_contract.rb`), da includere nei test di ogni adattatore.
 - `llm/`: porte verso il modello e prove di contratto (`contract/`), da includere nei test di ogni adattatore.
 - `models/`, `trace/`: utenti di prova e traccia delle chiamate.
+- `mcp/`: token interno del server MCP.
 - `tasks/`: comandi `rails`.
 - `fixtures/`: dati di prova, usati anche da `db:seed`. Tre utenti in due aziende: Mario e Anna in Azienda Uno, Sara in Azienda Due.
 - `integration/`: richieste HTTP all'applicazione.
