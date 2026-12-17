@@ -42,7 +42,7 @@ I test dell'applicazione e gli aiuti che usano.
 - [x] Strumenti MCP e tentativi di leggere i dati altrui (T5)
 - [x] Fonti, versioni e porzioni (T4)
 - [x] Divisione dei PDF in porzioni (T4)
-- [ ] Importazione in sottofondo e comandi `fonti:` (T4)
+- [x] Importazione in sottofondo e comandi `fonti:` (T4)
 
 ## Commenti e aperti
 

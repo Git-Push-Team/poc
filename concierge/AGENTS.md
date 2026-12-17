@@ -41,4 +41,4 @@ L'applicazione Rails del PoC. Per ora un modello su Bedrock legge, tramite il se
 
 ## Commenti e aperti
 
-- Il worker per i lavori in background si aggiunge con la conoscenza (T4).
+- Nessuno.

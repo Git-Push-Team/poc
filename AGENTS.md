@@ -8,7 +8,9 @@ Serve solo Docker. Dalla radice della repository:
 
 | Che cosa | Comando |
 |---|---|
-| Avviare (http://localhost:3000/up) | `docker compose up` |
+| Avviare (http://localhost:3000/up) e il worker | `docker compose up` |
+| Importare un PDF (lo elabora il worker) | `docker compose run --rm concierge bin/rails fonti:importa FILE=../contesto/fonti/<file>.pdf` |
+| Vedere fonti, versioni e stato | `docker compose run --rm concierge bin/rails fonti:elenco` |
 | Tutti i test | `docker compose run --rm concierge bin/rails test` |
 | Un file di test | `docker compose run --rm concierge bin/rails test test/<file>` |
 | Stile del codice | `docker compose run --rm concierge bin/rubocop` |
