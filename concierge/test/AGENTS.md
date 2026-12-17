@@ -18,7 +18,8 @@ I test dell'applicazione e gli aiuti che usano.
 - `llm/`: porte verso il modello e prove di contratto (`contract/`), da includere nei test di ogni adattatore.
 - `models/`, `trace/`: utenti di prova e traccia delle chiamate.
 - `mcp/`: token interno, strumenti e tentativi di leggere i dati altrui. `support/mcp_tools.rb` usa gli strumenti come il modello, passando dal protocollo MCP.
-- `knowledge/`: fonti, versioni con i loro stati e porzioni.
+- `knowledge/`: fonti, versioni con i loro stati e porzioni, divisione dei PDF.
+- `support/test_pdf.rb`: scrive PDF piccoli con i caratteri standard. `render` riceve le righe di ogni pagina, `bold` segna un titolo, `scan` imita una scansione.
 - `tasks/`: comandi `rails`.
 - `fixtures/`: dati di prova, usati anche da `db:seed`. Tre utenti in due aziende: Mario e Anna in Azienda Uno, Sara in Azienda Due.
 - `integration/`: richieste HTTP all'applicazione.
@@ -31,6 +32,7 @@ I test dell'applicazione e gli aiuti che usano.
 - Minitest, TDD e prove di contratto.
 - Lo schema di ogni esempio si ricava dal testo `docs` della collection: Eggon non lo indica altrove.
 - Per provare le soglie di copertura in locale: `docker compose run --rm -e CI=1 concierge bin/rails test`.
+- I PDF di prova si scrivono nel test con `TestPdf`, non con una libreria: `prawn` non è nel `Gemfile`, e i file binari nella repository non si leggono in revisione.
 
 ## Progresso
 
@@ -39,6 +41,7 @@ I test dell'applicazione e gli aiuti che usano.
 - [x] Prove di contratto delle porte verso il modello e degli adattatori RubyLLM (T3)
 - [x] Strumenti MCP e tentativi di leggere i dati altrui (T5)
 - [x] Fonti, versioni e porzioni (T4)
+- [ ] Divisione dei PDF in porzioni (T4)
 
 ## Commenti e aperti
 
