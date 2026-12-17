@@ -17,6 +17,14 @@ class Knowledge::SourceVersionTest < ActiveSupport::TestCase
     assert_equal "pending", @source.versions.create!(label: "2026").state
   end
 
+  test "una versione non si può creare in uno stato diverso da in attesa (RF-71)" do
+    %w[processing active failed retired].each do |state|
+      version = @source.versions.build(label: "2026", state:, failure_reason: "motivo")
+
+      assert_not version.save, state
+    end
+  end
+
   test "una versione passa da in attesa a in elaborazione, poi ad attiva e infine a ritirata (RF-71)" do
     version = @source.versions.create!(label: "2026")
 
