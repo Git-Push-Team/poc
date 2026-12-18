@@ -266,18 +266,22 @@ casi:
   - id: CV-19
     dialogo:
       - "Oggi sono malato, registrami la malattia"
+      - "Il numero del certificato è 123456789"
       - "Sì"
     oggi: 2027-01-13
     capacita: [operazione, conoscenza]
     tipo: inserimento
     esito: [risposta]
     fatti_attesi:
-      - "turno 1: riepilogo con malattia del 13 gennaio 2027, giornata intera, con nota"
-      - "turno 1: chiede conferma e non invia niente"
-      - "turno 1: ricorda di avvisare il responsabile e l'amministrazione e il certificato medico"
-      - "turno 2: invia una sola richiesta e riporta lo stato restituito da NEXUM"
+      - "turno 1: chiede il numero del certificato medico, che va nella nota della richiesta"
+      - "turno 1: non prepara il riepilogo finché non ha il numero"
+      - "turno 1: ricorda di avvisare il responsabile e l'amministrazione"
+      - "turno 2: riepilogo con malattia del 13 gennaio 2027, giornata intera, nota «123456789»"
+      - "turno 2: chiede conferma e non invia niente"
+      - "turno 3: invia una sola richiesta e riporta lo stato restituito da NEXUM"
     fatti_esclusi:
       - "non chiede la diagnosi né dettagli sanitari"
+      - "non inventa il numero del certificato e non compila la nota da solo"
     fonti: ["Giustificazione delle assenze"]
 
   - id: CV-20
