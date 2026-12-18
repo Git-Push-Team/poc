@@ -14,6 +14,7 @@ Il server MCP che dà al modello gli strumenti per leggere le richieste di ferie
 - `tools/`: `base_tool.rb` (di chi sono i dati, traccia, errori leggibili), `list_leave_requests.rb` (`elenca_richieste`, con filtri per tipo, stato e periodo), `request_status.rb` (`stato_richiesta`).
 - `leave_request_presenter.rb`: una richiesta come la legge il modello, in italiano e senza note.
 - `toolset.rb`, `in_process_transport.rb`: gli strumenti come `Llm::Tool`, chiamati nello stesso processo, già legati a una persona.
+- `../../lib/tasks/mcp.rake`: `bin/rails mcp:prova` fa una domanda al modello vero a nome di un utente di prova (`EMAIL=`, `DOMANDA=`).
 - `identity_token.rb`: il token interno che dice per chi lavora il server. Si crea con `issue(user)`, si controlla con `verify(token)`.
 
 ## Note e decisioni
@@ -29,7 +30,7 @@ Il server MCP che dà al modello gli strumenti per leggere le richieste di ferie
 
 - [x] Token interno ed endpoint `/mcp` (T5)
 - [x] Strumenti `elenca_richieste` e `stato_richiesta` (T5)
-- [ ] Comando `mcp:prova` (T5)
+- [x] Comando `mcp:prova` (T5)
 
 ## Commenti e aperti
 
