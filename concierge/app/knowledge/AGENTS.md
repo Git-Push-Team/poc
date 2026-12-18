@@ -15,6 +15,9 @@ Le fonti di un'azienda, come il regolamento di ferie e permessi: le loro version
 - `source_version.rb`: una versione della fonte, con il suo stato. Tabella `source_versions`.
 - `portion.rb`: un pezzo di una versione, con posizione, pagina, titolo e testo. Tabella `portions`.
 - `pdf_splitter.rb`: legge un PDF e lo divide in porzioni, senza toccare il database.
+- `importer.rb`: `submit` crea la versione in attesa con il suo documento e mette in coda l'elaborazione; `import` la elabora, fino ad attiva o a errore con il motivo.
+- `import_job.rb`: il lavoro in sottofondo che chiama `import`.
+- `../../lib/tasks/fonti.rake`: `bin/rails fonti:importa FILE=... TITOLO=... VERSIONE=... AZIENDA=...` e `bin/rails fonti:elenco`.
 - `errors/unreadable_pdf.rb`: il PDF non si può dividere; il messaggio dice perché, in italiano.
 
 ## Note e decisioni
@@ -25,12 +28,14 @@ Le fonti di un'azienda, come il regolamento di ferie e permessi: le loro version
 - Divisione dei PDF, dallo spike `esperimenti/pdf-porzioni`: un titolo è una riga tutta in grassetto, e una porzione va da un titolo al successivo, anche su più pagine. La pagina della porzione è quella in cui comincia.
 - Le righe uguali in più di metà delle pagine, come intestazioni e piè di pagina, si tolgono. Il testo prima del primo titolo diventa una porzione senza titolo.
 - Un PDF senza testo (una scansione), senza titoli in grassetto o che non è un PDF dà `UnreadablePdf`.
+- Il documento sta allegato alla versione con Active Storage: in sviluppo nella cartella `storage/`, che git ignora; passare a S3 è solo configurazione.
+- I lavori in sottofondo li esegue Solid Queue, con le sue tabelle nello stesso database, nel servizio `worker` di Docker Compose. Un'importazione fallita non si ripete da sola: resta in errore con il motivo.
 
 ## Progresso
 
 - [x] Fonti, versioni e porzioni (T4)
 - [x] Lettura dei PDF e divisione in porzioni (T4)
-- [ ] Importazione in sottofondo con `fonti:importa` (T4)
+- [x] Importazione in sottofondo con `fonti:importa` (T4)
 - [ ] Ricerca nelle fonti, strategie `full` e `rag` (T4)
 
 ## Commenti e aperti

@@ -24,8 +24,9 @@ vendor/bundle/
 .ruby-lsp/
 log/
 tmp/
-storage/*
-!storage/.keep
+# documenti caricati in sviluppo (Active Storage): una regola con "/" vale solo da qui
+concierge/storage/*
+!concierge/storage/.keep
 public/assets/
 coverage/
 

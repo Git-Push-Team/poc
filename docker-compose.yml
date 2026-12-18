@@ -31,5 +31,24 @@ services:
       # Tutta la repository: i test leggono anche contratto-api/.
       - .:/poc
 
+  # I lavori in sottofondo, come l'importazione delle fonti (Solid Queue).
+  worker:
+    build: ./concierge
+    pull_policy: build
+    command: bin/jobs
+    # Con migrazioni nuove, concierge e worker le applicano insieme e uno dei due
+    # si ferma per il blocco sul database: ripartendo, le trova già fatte.
+    restart: on-failure
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_HOST: postgres
+    volumes:
+      - .:/poc
+
 volumes:
   dati-postgres:

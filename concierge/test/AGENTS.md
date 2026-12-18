@@ -13,12 +13,12 @@ I test dell'applicazione e gli aiuti che usano.
 ## Struttura
 
 - `test_helper.rb`: copertura, blocco della rete, caricamento degli aiuti.
-- `foundations/`: controlli su database, rete, modelli di issue e mappe.
+- `foundations/`: controlli su database, rete, modelli di issue, mappe e lavori in sottofondo.
 - `nexum/`: porta, simulato e prove di contratto (`contract/gateway_contract.rb`), da includere nei test di ogni adattatore.
 - `llm/`: porte verso il modello e prove di contratto (`contract/`), da includere nei test di ogni adattatore.
 - `models/`, `trace/`: utenti di prova e traccia delle chiamate.
 - `mcp/`: token interno, strumenti e tentativi di leggere i dati altrui. `support/mcp_tools.rb` usa gli strumenti come il modello, passando dal protocollo MCP.
-- `knowledge/`: fonti, versioni con i loro stati e porzioni, divisione dei PDF.
+- `knowledge/`: fonti, versioni con i loro stati e porzioni, divisione dei PDF, importazione. I lavori in sottofondo si eseguono con `perform_enqueued_jobs`.
 - `support/test_pdf.rb`: scrive PDF piccoli con i caratteri standard. `render` riceve le righe di ogni pagina, `bold` segna un titolo, `scan` imita una scansione.
 - `tasks/`: comandi `rails`.
 - `fixtures/`: dati di prova, usati anche da `db:seed`. Tre utenti in due aziende: Mario e Anna in Azienda Uno, Sara in Azienda Due.
@@ -42,6 +42,7 @@ I test dell'applicazione e gli aiuti che usano.
 - [x] Strumenti MCP e tentativi di leggere i dati altrui (T5)
 - [x] Fonti, versioni e porzioni (T4)
 - [x] Divisione dei PDF in porzioni (T4)
+- [x] Importazione in sottofondo e comandi `fonti:` (T4)
 
 ## Commenti e aperti
 
