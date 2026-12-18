@@ -6,7 +6,7 @@ Le fonti di un'azienda, come il regolamento di ferie e permessi: le loro version
 
 ## Specifiche
 
-- Requisiti: RF-71 (stato dell'elaborazione), RF-72 (porzioni con fonte e versione), RF-83 (motivo dell'errore), RF-84 e RF-85 (la nuova versione prende il posto della precedente).
+- Requisiti: RF-70 e RF-76 (solo PDF testuali), RF-71 (stato dell'elaborazione), RF-72 (porzioni con fonte e versione), RF-83 (motivo dell'errore), RF-84 e RF-85 (la nuova versione prende il posto della precedente), RF-100 (pagina o sezione citata).
 - Stati di una versione: `pending` (in attesa) → `processing` (in elaborazione) → `active` (attiva) → `retired` (ritirata). Da `processing` si può passare anche a `failed` (errore), sempre con il motivo. Nessun altro passaggio è ammesso, e una versione nuova nasce sempre `pending`.
 
 ## Struttura
@@ -14,17 +14,22 @@ Le fonti di un'azienda, come il regolamento di ferie e permessi: le loro version
 - `source.rb`: una fonte di un'azienda, con il titolo e le sue versioni. Tabella `sources`.
 - `source_version.rb`: una versione della fonte, con il suo stato. Tabella `source_versions`.
 - `portion.rb`: un pezzo di una versione, con posizione, pagina, titolo e testo. Tabella `portions`.
+- `pdf_splitter.rb`: legge un PDF e lo divide in porzioni, senza toccare il database.
+- `errors/unreadable_pdf.rb`: il PDF non si può dividere; il messaggio dice perché, in italiano.
 
 ## Note e decisioni
 
 - Quando una versione diventa attiva, la precedente della stessa fonte passa a ritirata nella stessa transazione. Resta nel database con le sue porzioni, così si può ricostruire su quale versione si è basata una risposta passata (RF-84).
 - Anche il database accetta solo gli stati previsti e una sola versione attiva per fonte.
 - Una fonte appartiene direttamente a un'azienda. I bucket del backoffice non fanno parte del PoC.
+- Divisione dei PDF, dallo spike `esperimenti/pdf-porzioni`: un titolo è una riga tutta in grassetto, e una porzione va da un titolo al successivo, anche su più pagine. La pagina della porzione è quella in cui comincia.
+- Le righe uguali in più di metà delle pagine, come intestazioni e piè di pagina, si tolgono. Il testo prima del primo titolo diventa una porzione senza titolo.
+- Un PDF senza testo (una scansione), senza titoli in grassetto o che non è un PDF dà `UnreadablePdf`.
 
 ## Progresso
 
 - [x] Fonti, versioni e porzioni (T4)
-- [ ] Lettura dei PDF e divisione in porzioni (T4)
+- [x] Lettura dei PDF e divisione in porzioni (T4)
 - [ ] Importazione in sottofondo con `fonti:importa` (T4)
 - [ ] Ricerca nelle fonti, strategie `full` e `rag` (T4)
 
