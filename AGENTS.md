@@ -74,4 +74,3 @@ Prima di lavorare in una cartella leggi la sua sotto-mappa.
 ## Documenti
 
 - [Piano a tappe](docs/piano-tappe.md)
-- Resoconti: [tappa 5](docs/tappe/tappa-5.md), [tappa 4](docs/tappe/tappa-4.md)
