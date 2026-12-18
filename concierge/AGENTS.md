@@ -16,10 +16,11 @@ L'applicazione Rails del PoC. Per ora un modello su Bedrock legge, tramite il se
 - `app/nexum/`: porta verso NEXUM, vedi [app/nexum/AGENTS.md](app/nexum/AGENTS.md).
 - `app/llm/`: porte verso il modello e gli embedding, vedi [app/llm/AGENTS.md](app/llm/AGENTS.md).
 - `app/mcp/`: server MCP su `/mcp` e token interno, vedi [app/mcp/AGENTS.md](app/mcp/AGENTS.md).
+- `app/knowledge/`: fonti, versioni e porzioni, vedi [app/knowledge/AGENTS.md](app/knowledge/AGENTS.md).
 - `app/models/`: aziende, utenti di prova e righe della traccia.
 - `app/trace/`: traccia delle chiamate, vedi [app/trace/AGENTS.md](app/trace/AGENTS.md).
 - `config/database.yml`: connessione, da variabili `DATABASE_*`.
-- `db/`: migrazioni e schema.
+- `db/`: migrazioni e schema. Le tabelle della conoscenza sono `sources`, `source_versions` e `portions`.
 - `test/`: vedi [test/AGENTS.md](test/AGENTS.md).
 
 ## Note e decisioni

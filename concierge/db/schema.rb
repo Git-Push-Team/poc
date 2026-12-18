@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_230000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_17_120000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
   enable_extension "vector"
@@ -33,6 +33,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_230000) do
     t.datetime "created_at", null: false
     t.index ["company_id"], name: "index_interactions_on_company_id"
     t.index ["user_id"], name: "index_interactions_on_user_id"
+  end
+
+  create_table "portions", force: :cascade do |t|
+    t.bigint "source_version_id", null: false
+    t.integer "position", null: false
+    t.integer "page", null: false
+    t.string "title"
+    t.text "text", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["source_version_id"], name: "index_portions_on_source_version_id"
   end
 
   create_table "sim_employees", force: :cascade do |t|
@@ -67,6 +78,26 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_230000) do
     t.index ["sim_employee_id"], name: "index_sim_leave_requests_on_sim_employee_id"
   end
 
+  create_table "source_versions", force: :cascade do |t|
+    t.bigint "source_id", null: false
+    t.string "label", null: false
+    t.string "state", default: "pending", null: false
+    t.string "failure_reason"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["source_id"], name: "index_source_versions_on_source_id"
+    t.index ["source_id"], name: "index_source_versions_one_active", unique: true, where: "((state)::text = 'active'::text)"
+    t.check_constraint "state::text = ANY (ARRAY['pending'::character varying, 'processing'::character varying, 'active'::character varying, 'failed'::character varying, 'retired'::character varying]::text[])", name: "source_versions_state"
+  end
+
+  create_table "sources", force: :cascade do |t|
+    t.bigint "company_id", null: false
+    t.string "title", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_sources_on_company_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.bigint "company_id", null: false
     t.string "email", null: false
@@ -81,6 +112,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_230000) do
 
   add_foreign_key "interactions", "companies"
   add_foreign_key "interactions", "users"
+  add_foreign_key "portions", "source_versions"
   add_foreign_key "sim_leave_requests", "sim_employees"
+  add_foreign_key "source_versions", "sources"
+  add_foreign_key "sources", "companies"
   add_foreign_key "users", "companies"
 end

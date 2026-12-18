@@ -4,8 +4,9 @@ module Nexum; end
 module Llm; end
 module Mcp; end
 module Trace; end
+module Knowledge; end
 
-{ "nexum" => Nexum, "llm" => Llm, "mcp" => Mcp, "trace" => Trace }.each do |folder, namespace|
+{ "nexum" => Nexum, "llm" => Llm, "mcp" => Mcp, "trace" => Trace, "knowledge" => Knowledge }.each do |folder, namespace|
   Rails.autoloaders.main.push_dir(Rails.root.join("app", folder), namespace:)
   Rails.autoloaders.main.collapse(Rails.root.join("app", folder, "errors"))
 end
