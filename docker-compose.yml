@@ -2,7 +2,7 @@ name: poc-concierge
 
 services:
   postgres:
-    image: pgvector/pgvector:0.8.7-pg17
+    image: pgvector/pgvector:1.0.0-pg17
     environment:
       # Solo per lo sviluppo: il database non è raggiungibile da fuori.
       POSTGRES_PASSWORD: postgres
