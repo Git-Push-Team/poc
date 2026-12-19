@@ -2,7 +2,7 @@
 
 ## Scopo
 
-L'applicazione Rails del PoC. Per ora un modello su Bedrock legge, tramite il server MCP, le richieste dei dipendenti da una NEXUM finta. La chat arriva in T6.
+L'applicazione Rails del PoC. Per ora un modello su Bedrock legge, tramite il server MCP, le richieste dei dipendenti da una NEXUM finta e cerca nel regolamento dell'azienda. La chat arriva in T6.
 
 ## Specifiche
 
@@ -21,7 +21,7 @@ L'applicazione Rails del PoC. Per ora un modello su Bedrock legge, tramite il se
 - `app/models/`: aziende, utenti di prova e righe della traccia.
 - `app/trace/`: traccia delle chiamate, vedi [app/trace/AGENTS.md](app/trace/AGENTS.md).
 - `config/database.yml`: connessione, da variabili `DATABASE_*`.
-- `db/`: migrazioni e schema. Le tabelle della conoscenza sono `sources`, `source_versions` e `portions`.
+- `db/`: migrazioni e schema. Le tabelle della conoscenza sono `sources`, `source_versions` e `portions`, con i vettori in `portions.embedding` (pgvector).
 - `test/`: vedi [test/AGENTS.md](test/AGENTS.md).
 
 ## Note e decisioni
@@ -37,7 +37,7 @@ L'applicazione Rails del PoC. Per ora un modello su Bedrock legge, tramite il se
 - [x] Porta NEXUM e simulato (T1, 3 dicembre 2026)
 - [x] Modello ed embedding (T3)
 - [x] Server MCP, utenti e traccia minima (T5)
-- [ ] Conoscenza (T4)
+- [x] Conoscenza (T4)
 
 ## Commenti e aperti
 

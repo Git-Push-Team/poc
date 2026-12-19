@@ -11,6 +11,7 @@ Serve solo Docker. Dalla radice della repository:
 | Avviare (http://localhost:3000/up) e il worker | `docker compose up` |
 | Importare un PDF (lo elabora il worker) | `docker compose run --rm concierge bin/rails fonti:importa FILE=../contesto/fonti/<file>.pdf` |
 | Vedere fonti, versioni e stato | `docker compose run --rm concierge bin/rails fonti:elenco` |
+| Fare una domanda sulle fonti al modello vero | `docker compose run --rm concierge bin/rails fonti:prova` |
 | Tutti i test | `docker compose run --rm concierge bin/rails test` |
 | Un file di test | `docker compose run --rm concierge bin/rails test test/<file>` |
 | Stile del codice | `docker compose run --rm concierge bin/rubocop` |
@@ -63,7 +64,7 @@ Prima di lavorare in una cartella leggi la sua sotto-mappa.
 | T1 Porta NEXUM e simulato | fatta |
 | T3 Modello ed embedding | fatta |
 | T5 Server MCP | fatta, da verificare |
-| T4 Conoscenza | in corso |
+| T4 Conoscenza | fatta, da verificare |
 | T6 Orchestratore, API e chat | da fare |
 | T7 Traccia e valutazione | da fare |
 | T2 Adattatore HTTP di Eggon | da fare |
