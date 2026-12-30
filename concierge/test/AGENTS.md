@@ -27,9 +27,11 @@ I test dell'applicazione e gli aiuti che usano.
 - `support/bruno_examples.rb`: esempi e schemi di Eggon. `find` cerca un esempio, `schema_errors` controlla un corpo.
 - `support/fake_chat.rb`, `fake_embedder.rb`: i modelli finti, senza rete e senza costi. `bedrock_responses.rb` fa rispondere Bedrock senza rete: `stub_claude` con testi e strumenti, `stub_titan` con i vettori del finto.
 - `support/environment_variables.rb`: `with_env`, per i test che dipendono dalla configurazione.
+- `support/tracciamento.rb`: se c'è la variabile `TRACCIAMENTO` (solo in CI), scrive in JSON l'esito di ogni test. Il repository `docs` lo incrocia con l'Analisi dei Requisiti nella pagina [Requisiti e test](https://git-push-team.github.io/docs/tracciamento.html).
 
 ## Note e decisioni
 
+- Il codice del requisito, nel nome del test o in un commento subito sopra (`# RF-15`), è quello che finisce nel tracciamento. Un codice che non esiste nell'Analisi dei Requisiti dà un avviso nella PR, senza bloccarla.
 - Minitest, TDD e prove di contratto.
 - Lo schema di ogni esempio si ricava dal testo `docs` della collection: Eggon non lo indica altrove.
 - Per provare le soglie di copertura in locale: `docker compose run --rm -e CI=1 concierge bin/rails test`.
@@ -45,6 +47,7 @@ I test dell'applicazione e gli aiuti che usano.
 - [x] Divisione dei PDF in porzioni (T4)
 - [x] Importazione in sottofondo e comandi `fonti:` (T4)
 - [x] Ricerca nelle fonti e strategie `full` e `rag` (T4)
+- [x] Tracciamento dei requisiti citati dai test, in CI (issue 49)
 
 ## Commenti e aperti
 
