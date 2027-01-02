@@ -1,4 +1,7 @@
 # Controlli sul Concierge: RuboCop, caricamento delle classi e test.
+# Dopo i test, in modo solo informativo: esiti per la pagina "Requisiti e
+# test" del sito dei docs e riepilogo dei requisiti citati dai test. Dopo un
+# merge su main il sito dei docs si ripubblica da solo con gli esiti nuovi.
 # Parte su ogni PR ma lavora solo se serve. Con un filtro "paths" il controllo
 # obbligatorio resterebbe in attesa per sempre sulle PR che non toccano il codice.
 name: CI
@@ -11,8 +14,10 @@ on:
 permissions:
   contents: read
 
+# In una PR un push nuovo annulla la CI precedente. Su main ogni merge ha la
+# sua: se il secondo non tocca il codice, i test del primo si eseguono comunque.
 concurrency:
-  group: ci-${{ github.event.pull_request.number || github.ref }}
+  group: ci-${{ github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 jobs:
@@ -71,6 +76,98 @@ jobs:
       - run: bin/rails db:prepare
       - run: bin/rails zeitwerk:check
       - run: bin/rails test
+        env:
+          # test/support/tracciamento.rb scrive qui l'esito di ogni test
+          TRACCIAMENTO: tmp/tracciamento.json
+
+      # ---------------------------------------------------------------
+      #  Requisiti e test: solo informativo, non fa mai fallire la CI.
+      #  Gli esiti vanno al sito dei docs (pagina "Requisiti e test") e,
+      #  incrociati con l'Analisi dei Requisiti, nel riepilogo di questa
+      #  esecuzione. Partono anche se un test è fallito.
+      # ---------------------------------------------------------------
+      - name: Salva gli esiti dei test per il sito dei docs
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          name: tracciamento
+          path: concierge/tmp/tracciamento.json
+          if-no-files-found: ignore
+          retention-days: 90
+
+      - name: Scarica l'Analisi dei Requisiti e lo script del sito
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository_owner }}/docs
+          path: .docs
+          sparse-checkout: |
+            scripts/tracciamento.py
+            RTB/documenti/esterni/analisi-dei-requisiti.tex
+            RTB/documenti/esterni/analisi-dei-requisiti.registro.tex
+            PB/documenti/esterni/analisi-dei-requisiti.tex
+            PB/documenti/esterni/analisi-dei-requisiti.registro.tex
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+
+      - name: Requisiti e test (riepilogo)
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        working-directory: .
+        env:
+          REPO_POC: ${{ github.repository }}
+        run: |
+          if [ ! -f .docs/scripts/tracciamento.py ]; then
+            echo "::notice title=Requisiti e test::Script non ancora presente nel repository docs: riepilogo saltato."
+            exit 0
+          fi
+          python3 .docs/scripts/tracciamento.py --docs .docs --poc . \
+            --risultati concierge/tmp/tracciamento.json \
+            --repo-poc "$REPO_POC" --uscita tracciamento.html
+
+      - name: Salva la pagina Requisiti e test di questa esecuzione
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        uses: actions/upload-artifact@v7
+        with:
+          path: tracciamento.html
+          archive: false
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # Il sito dei docs si ripubblica con gli esiti nuovi, anche se un test è
+  # fallito. È informativo: non entra in "Esito CI" e non fa fallire niente.
+  sito:
+    name: Avvisa il sito dei docs
+    needs: test
+    if: ${{ !cancelled() && github.event_name == 'push' && needs.test.result != 'skipped' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # Token della GitHub App del gruppo, valido solo per il repository docs.
+      - name: Token della GitHub App
+        id: token
+        continue-on-error: true
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ vars.GESTIONE_APP_ID }}    # va bene anche l'App ID
+          private-key: ${{ secrets.GESTIONE_APP_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: docs
+          permission-contents: write    # lo richiede repository_dispatch
+
+      - name: Ripubblica il sito
+        env:
+          GH_TOKEN: ${{ steps.token.outputs.token }}
+          REPO_DOCS: ${{ github.repository_owner }}/docs
+        run: |
+          if [ -n "$GH_TOKEN" ] && gh api "repos/$REPO_DOCS/dispatches" -f event_type=esiti-poc; then
+            echo "Il sito si aggiorna tra qualche minuto: Actions del repository docs, Pubblica il sito."
+          else
+            echo "::warning title=Requisiti e test::Sito non avvisato: si aggiorna al prossimo merge su docs, oppure a mano con Pubblica il sito."
+          fi
 
   esito:
     name: Esito CI
