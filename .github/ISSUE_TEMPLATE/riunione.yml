@@ -33,6 +33,14 @@ body:
       label: Issue del verbale
       description: La issue con cui si scrive il verbale, se è diversa da questa.
       placeholder: "es. docs#85"
+  - type: input
+    id: scadenza
+    attributes:
+      label: Scadenza
+      description: La data entro cui approvare il verbale e chiudere la issue, scritta AAAA-MM-GG. Il bot avvisa gli assegnatari 2 giorni prima e il giorno stesso.
+      placeholder: "AAAA-MM-GG"
+    validations:
+      required: true
   - type: markdown
     attributes:
       value: |
