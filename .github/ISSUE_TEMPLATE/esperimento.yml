@@ -1,4 +1,4 @@
-# I titoli dei campi "Ruolo" e "Stima in ore" li legge il workflow comune: non cambiarli.
+# I titoli dei campi "Ruolo", "Stima in ore" e "Scadenza" li legge il workflow comune: non cambiarli.
 name: Esperimento
 description: Uno spike breve su una tecnologia, al massimo 4 ore.
 title: "[SPIKE] "
@@ -43,6 +43,14 @@ body:
     attributes:
       label: Stima in ore
       placeholder: "es. 3, al massimo 4"
+    validations:
+      required: true
+  - type: input
+    id: scadenza
+    attributes:
+      label: Scadenza
+      description: La data entro cui chiudere la issue, scritta AAAA-MM-GG. Il bot avvisa gli assegnatari 2 giorni prima e il giorno stesso.
+      placeholder: "AAAA-MM-GG"
     validations:
       required: true
   - type: markdown

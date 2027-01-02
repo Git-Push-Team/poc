@@ -1,4 +1,4 @@
-# I titoli dei campi "Ruolo" e "Stima in ore" li legge il workflow comune: non cambiarli.
+# I titoli dei campi "Ruolo", "Stima in ore" e "Scadenza" li legge il workflow comune: non cambiarli.
 name: Difetto
 description: Il PoC si comporta in modo diverso dal previsto.
 title: "[BUG] "
@@ -70,5 +70,13 @@ body:
     attributes:
       label: Stima in ore
       placeholder: "es. 3"
+    validations:
+      required: true
+  - type: input
+    id: scadenza
+    attributes:
+      label: Scadenza
+      description: La data entro cui chiudere la issue, scritta AAAA-MM-GG. Il bot avvisa gli assegnatari 2 giorni prima e il giorno stesso.
+      placeholder: "AAAA-MM-GG"
     validations:
       required: true

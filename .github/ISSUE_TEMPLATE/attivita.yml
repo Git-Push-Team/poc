@@ -1,4 +1,4 @@
-# I titoli dei campi "Ruolo" e "Stima in ore" li legge il workflow comune: non cambiarli.
+# I titoli dei campi "Ruolo", "Stima in ore" e "Scadenza" li legge il workflow comune: non cambiarli.
 name: Attività
 description: Un compito di sviluppo del PoC.
 labels: ["attività"]
@@ -72,7 +72,10 @@ body:
     id: scadenza
     attributes:
       label: Scadenza
+      description: La data entro cui chiudere la issue, scritta AAAA-MM-GG. Il bot avvisa gli assegnatari 2 giorni prima e il giorno stesso.
       placeholder: "AAAA-MM-GG"
+    validations:
+      required: true
   - type: markdown
     attributes:
       value: |
